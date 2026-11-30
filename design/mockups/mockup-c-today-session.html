@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup C: Today's session</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #e5e7eb; color: #f9fafb; }
+  .phone { max-width: 375px; margin: 24px auto; background: #111827; border-radius: 24px; padding: 20px 20px 0; box-shadow: 0 4px 20px rgba(0,0,0,.25); overflow: hidden; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; }
+  h1 { font-size: 20px; margin: 0; }
+  .date { color: #9ca3af; font-size: 13px; }
+  .stats { display: flex; gap: 10px; margin: 14px 0; }
+  .stat { flex: 1; background: #1f2937; border-radius: 10px; padding: 8px; text-align: center; font-size: 12px; color: #9ca3af; }
+  .stat b { display: block; font-size: 18px; color: #fff; }
+  .group { background: #1f2937; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .group h3 { margin: 0 0 6px; font-size: 15px; }
+  .set { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; border-top: 1px solid #374151; color: #d1d5db; }
+  .repeat { margin-top: 8px; border: 1px solid #34d399; color: #34d399; border-radius: 10px; text-align: center; padding: 9px; font-weight: 700; font-size: 14px; }
+  .addex { border: 2px dashed #4b5563; border-radius: 14px; padding: 12px; text-align: center; color: #9ca3af; margin-bottom: 12px; }
+  .quick { background: #1f2937; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+  .quick .fields { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 6px; }
+  .quick label { font-size: 11px; color: #9ca3af; display: block; margin-bottom: 2px; }
+  .quick .in { background: #374151; border-radius: 8px; padding: 9px 8px; font-size: 14px; }
+  .quick .save { margin-top: 8px; background: #34d399; color: #064e3b; text-align: center; padding: 11px; border-radius: 10px; font-weight: 800; }
+  .tabs { display: flex; margin: 0 -20px; border-top: 1px solid #374151; }
+  .tabs div { flex: 1; text-align: center; padding: 12px 0 16px; font-size: 13px; color: #9ca3af; }
+  .tabs .on { color: #34d399; font-weight: 700; }
+  .note { max-width: 375px; margin: 0 auto 32px; font-size: 14px; line-height: 1.5; color: #111827; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="top"><h1>Today's workout</h1><span class="date">Mon, Nov 30 · started 6:20 PM</span></div>
+  <div class="stats">
+    <div class="stat"><b>5</b>sets</div>
+    <div class="stat"><b>2</b>exercises</div>
+    <div class="stat"><b>22m</b>so far</div>
+  </div>
+
+  <div class="group">
+    <h3>Dumbbell chest press</h3>
+    <div class="set"><span>Set 1</span><span>55 lb × 8</span></div>
+    <div class="set"><span>Set 2</span><span>55 lb × 8</span></div>
+    <div class="set"><span>Set 3</span><span>55 lb × 7</span></div>
+  </div>
+
+  <div class="group">
+    <h3>Cable lateral raise</h3>
+    <div class="set"><span>Set 1</span><span>15 lb × 12</span></div>
+    <div class="set"><span>Set 2</span><span>17.5 lb × 10</span></div>
+    <div class="repeat">↻ Repeat last set (17.5 lb × 10)</div>
+  </div>
+
+  <div class="quick">
+    <div class="fields">
+      <div><label>Exercise</label><div class="in">Cable lateral raise</div></div>
+      <div><label>Weight (lb)</label><div class="in">17.5</div></div>
+      <div><label>Reps</label><div class="in">—</div></div>
+    </div>
+    <div class="save">Save set</div>
+  </div>
+
+  <div class="addex">+ Start a different exercise</div>
+
+  <div class="tabs"><div class="on">Today</div><div>History</div></div>
+</div>
+
+<div class="note">
+  <strong>What this assumes about the user:</strong> The lifter thinks in terms of one workout at a time and wants to see
+  the whole session building up, with sets grouped under each exercise. It also assumes many sets repeat the same numbers,
+  so a one-tap "repeat last set" saves more time than any form layout, while older history can live on a separate tab.
+</div>
+</body>
+</html>

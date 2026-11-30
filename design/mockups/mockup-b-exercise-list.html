@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup B: Exercise list first</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #e5e7eb; color: #111827; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; margin: 24px 0; }
+  .phone { width: 340px; background: #fff; border-radius: 24px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,.15); position: relative; }
+  .caption { text-align: center; font-size: 12px; color: #6b7280; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .05em; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #6b7280; font-size: 13px; margin: 0 0 14px; }
+  .search { border: 1px solid #9ca3af; border-radius: 10px; padding: 10px 12px; color: #9ca3af; margin-bottom: 12px; }
+  .card { display: flex; justify-content: space-between; align-items: center; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; margin-bottom: 8px; }
+  .card h3 { margin: 0; font-size: 15px; }
+  .card p { margin: 2px 0 0; font-size: 13px; color: #6b7280; }
+  .card .chev { font-size: 22px; color: #9ca3af; }
+  .add { border: 2px dashed #9ca3af; border-radius: 12px; padding: 12px; text-align: center; color: #374151; font-weight: 600; }
+  .dim { opacity: .35; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 20px 20px 24px 24px; padding: 18px 20px 22px; box-shadow: 0 -6px 20px rgba(0,0,0,.2); }
+  .sheet h2 { margin: 0 0 2px; font-size: 18px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .input { border: 1px solid #9ca3af; border-radius: 10px; padding: 12px; font-size: 20px; font-weight: 700; text-align: center; }
+  .save { margin-top: 14px; background: #2563eb; color: #fff; text-align: center; padding: 14px; border-radius: 12px; font-weight: 700; }
+  .hist { font-size: 13px; color: #374151; margin-top: 12px; }
+  .note { max-width: 720px; margin: 0 auto 32px; font-size: 14px; line-height: 1.5; padding: 0 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="caption">Screen 1: My exercises</div>
+    <div class="phone">
+      <h1>Gym Workout Log</h1>
+      <p class="sub">Tap an exercise to log a set.</p>
+      <div class="search">Search exercises…</div>
+      <div class="card"><div><h3>Cable lateral raise</h3><p>Last: 15 lb × 12 · Nov 26</p></div><span class="chev">›</span></div>
+      <div class="card"><div><h3>Dumbbell chest press</h3><p>Last: 55 lb × 8 · Nov 26</p></div><span class="chev">›</span></div>
+      <div class="card"><div><h3>Barbell back squat</h3><p>Last: 185 lb × 5 · Nov 24</p></div><span class="chev">›</span></div>
+      <div class="card"><div><h3>Lat pulldown</h3><p>Last: 120 lb × 10 · Nov 24</p></div><span class="chev">›</span></div>
+      <div class="add">+ New exercise</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="caption">Screen 2: Log a set (sheet slides up)</div>
+    <div class="phone" style="min-height: 470px;">
+      <div class="dim">
+        <h1>Gym Workout Log</h1>
+        <div class="card"><div><h3>Cable lateral raise</h3><p>Last: 15 lb × 12</p></div></div>
+        <div class="card"><div><h3>Dumbbell chest press</h3><p>Last: 55 lb × 8</p></div></div>
+      </div>
+      <div class="sheet">
+        <h2>Cable lateral raise</h2>
+        <p class="sub" style="margin:0">Last time: 15 lb × 12 on Nov 26</p>
+        <div class="row">
+          <div><label>Weight (lb)</label><div class="input">17.5</div></div>
+          <div><label>Reps</label><div class="input">10</div></div>
+        </div>
+        <div class="save">Save set</div>
+        <div class="hist"><strong>Recent:</strong> Nov 26: 15×12, 15×12 · Nov 19: 15×10</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+  <strong>What this assumes about the user:</strong> The lifter repeats the same handful of exercises each week, so
+  picking from a list is faster and less error-prone than typing the exercise name every time. It also assumes history
+  matters most per exercise ("what did I do on lateral raises?") rather than as one long date-ordered feed.
+</div>
+</body>
+</html>

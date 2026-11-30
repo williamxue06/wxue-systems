@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup A: "Last time" form</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #e5e7eb; color: #111827; }
+  .phone { max-width: 375px; margin: 24px auto; background: #fff; border-radius: 24px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,.15); }
+  h1 { font-size: 20px; margin: 0 0 16px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; }
+  .input { border: 1px solid #9ca3af; border-radius: 10px; padding: 12px; font-size: 16px; }
+  .last { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 14px; }
+  .last strong { font-size: 18px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stepper { display: flex; align-items: center; border: 1px solid #9ca3af; border-radius: 10px; overflow: hidden; }
+  .stepper span { flex: 1; text-align: center; font-size: 22px; font-weight: 700; }
+  .stepper b { width: 40px; text-align: center; background: #f3f4f6; padding: 12px 0; font-size: 20px; }
+  .save { margin-top: 18px; background: #111827; color: #fff; text-align: center; padding: 14px; border-radius: 12px; font-weight: 700; }
+  .ok { color: #047857; font-size: 14px; margin-top: 8px; }
+  h2 { font-size: 14px; color: #6b7280; margin: 22px 0 6px; text-transform: uppercase; letter-spacing: .05em; }
+  ul { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+  li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e5e7eb; }
+  .note { max-width: 375px; margin: 0 auto 32px; font-size: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <h1>Gym Workout Log</h1>
+
+  <label>Exercise</label>
+  <div class="input">Cable lateral raise</div>
+
+  <div class="last">Last time (Nov 26): <strong>15 lb × 12</strong><br>Best set: 17.5 lb × 10</div>
+
+  <div class="row">
+    <div><label>Weight (lb)</label><div class="stepper"><b>−</b><span>17.5</span><b>+</b></div></div>
+    <div><label>Reps</label><div class="stepper"><b>−</b><span>10</span><b>+</b></div></div>
+  </div>
+
+  <div class="save">Save set</div>
+  <div class="ok">✓ Saved: Cable lateral raise, 17.5 lb × 10</div>
+
+  <h2>Today</h2>
+  <ul>
+    <li><span>Cable lateral raise</span><span>17.5 lb × 10 · 6:42 PM</span></li>
+    <li><span>Cable lateral raise</span><span>15 lb × 12 · 6:39 PM</span></li>
+    <li><span>Dumbbell chest press</span><span>55 lb × 8 · 6:25 PM</span></li>
+  </ul>
+</div>
+
+<div class="note">
+  <strong>What this assumes about the user:</strong> The lifter already knows which exercise they're doing and mostly
+  wants to beat or match last time, so the previous result belongs next to the inputs rather than in a separate list.
+  It also assumes small weight and rep changes are common, so +/− steppers are faster than retyping numbers between sets.
+</div>
+</body>
+</html>
