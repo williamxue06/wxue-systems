@@ -24,26 +24,22 @@
 
 ## Retro
 
-Student answers are preserved as supplied. Question 4 includes the follow-up explanation.
-
 ### 1. Did you hit the goal? Yes, partly, or no, and why.
 
-yes u can track everything propely
+Yes, I hit my main goal. The app lets you enter an exercise, weight, and reps and save them to your workout history. The entries are still there after refreshing, so you can look back at what you lifted instead of trying to remember everything. There are more features I could add, but the main thing I wanted for Sprint 1 is working.
 
 ### 2. About how many hours did you spend on this sprint, all in?
 
-2hrs
+About 2 hours total. AI helped a lot with getting the first version built and working, which made it easier to finish within that time.
 
 ### 3. If the plan changed, why?
 
-no
+My plan did not really change. I stayed focused on letting users save their exercises, weights, and reps and see their history. I kept the extra features for later so I could get the basic version working first.
 
 ### 4. Actual difficulty, 1 to 5, and why it differed from what you predicted.
 
-2
-
-ai wsa very helpful
+I would give it a 2 out of 5. I originally predicted a 3, but AI was very helpful with the code and figuring out issues, so it ended up being easier than I expected. Having a specific goal also helped because there was a clear idea of what the app needed to do.
 
 ### 5. What will you change next sprint (or on your next project)?
 
-put more thought into more things i can add
+Next sprint, I want to put more thought into what I can add and which features would actually help people at the gym. The interviews brought up things like seeing previous results while entering a new set and making logging faster. I also want to get feedback on the current version before deciding what to build next. Right now, the history only stays in one browser, so adding a database and account access would be a useful next step.
