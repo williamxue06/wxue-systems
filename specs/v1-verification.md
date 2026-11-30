@@ -33,4 +33,4 @@ Vercel reported Deployed to Production for project `repbook-workout-log`, using 
 - Vitest: eight tests pass (the six above plus two for `lastFor`: newest match ignoring case and spaces; nothing for a blank or new exercise).
 - Production build: `next build --webpack` passes, including TypeScript checks.
 - Browser (student, local dev server): saved Chest Press, 100 lb, 10 reps; the "Last time (Nov 30, 2:45 PM): 100 lb × 10 reps" box appeared under Exercise, and reps cleared for the next set.
-- Not yet checked in the browser: the box disappearing for a new exercise (covered by a test), and the live site (needs redeploy).
+- Not yet checked in the browser: the box disappearing for a new exercise (covered by a test). Live site redeployed by Vercel after the push on November 30; the new code is served there.
