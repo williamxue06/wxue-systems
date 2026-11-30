@@ -29,10 +29,11 @@ task per commit, and the checklist was written afterwards from the code, tests, 
 - [x] **11. "Last time" box** under the Exercise field, updated after each save. *(S5)*
 - [x] **12. Run tests and build** after tasks 10–11 and check S5 in the running app. *(S5)*
 - [x] **13. Redeploy** so the live site has the Last time box. *(S5)*
+- [x] **14. "Use these numbers" button** in the Last time box, from [usability test 1](../design/usability-test-1.md). *(S5)*
 
 ## Verification still open
 
 - [ ] Exact 375-pixel layout check. *(S4)*
 - [ ] Keyboard-only and screen-reader check. *(S4)*
 - [ ] Storage failure and corrupt data checked in a real browser (logic is covered by tests). *(S3)*
-- [ ] Five-minute usability test: [design/usability-test-1.md](../design/usability-test-1.md). *(Lab 4 Part F)*
+- [x] Five-minute usability test: [design/usability-test-1.md](../design/usability-test-1.md). *(Lab 4 Part F)*

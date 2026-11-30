@@ -58,3 +58,5 @@ Acceptance criteria:
   "Last time" with the date, weight, and reps of the newest matching entry, directly under the Exercise field.
 - IF the exercise is blank or has never been logged, THE SYSTEM SHALL show no "Last time" box.
 - WHEN a new set is saved, THE SYSTEM SHALL update the "Last time" box to that set without a page refresh.
+- WHEN the lifter selects "Use these numbers" in the Last time box, THE SYSTEM SHALL fill the weight and reps
+  fields with that set's values and SHALL NOT save until the lifter selects Save set.
