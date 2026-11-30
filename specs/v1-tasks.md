@@ -27,7 +27,7 @@ task per commit, and the checklist was written afterwards from the code, tests, 
 - [x] **10. `lastFor` function** finds the newest entry with the same exercise name, ignoring case and spaces, with two
   tests. *(S5)*
 - [x] **11. "Last time" box** under the Exercise field, updated after each save. *(S5)*
-- [ ] **12. Run tests and build** after tasks 10–11 and check S5 in the running app. *(S5)*
+- [x] **12. Run tests and build** after tasks 10–11 and check S5 in the running app. *(S5)*
 - [ ] **13. Redeploy** so the live site has the Last time box. *(S5)*
 
 ## Verification still open

@@ -18,6 +18,13 @@ export function readEntries(raw: string | null): Entry[] {
   }
   return data.entries.sort((a: Entry,b: Entry) => Date.parse(b.createdAt)-Date.parse(a.createdAt));
 }
+export function lastFor(entries: Entry[], exercise: string): Entry | undefined {
+  const name = exercise.trim().toLowerCase();
+  if (!name) return undefined;
+  let newest: Entry | undefined;
+  for (const e of entries) if (e.exercise.toLowerCase() === name && (!newest || Date.parse(e.createdAt) > Date.parse(newest.createdAt))) newest = e;
+  return newest;
+}
 export function persist(storage: Pick<Storage,"setItem">, entries: Entry[]) {
   storage.setItem(KEY, JSON.stringify({version:1, entries}));
 }

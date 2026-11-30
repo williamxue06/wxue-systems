@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { KEY, Entry, readEntries, persist, validate } from "../lib/log";
+import { KEY, Entry, readEntries, persist, validate, lastFor } from "../lib/log";
 export default function Home() {
  const [entries,setEntries]=useState<Entry[]>([]), [ready,setReady]=useState(false), [blocked,setBlocked]=useState(false);
  const [exercise,setExercise]=useState(""), [weight,setWeight]=useState(""), [reps,setReps]=useState("");
@@ -15,6 +15,7 @@ export default function Home() {
   try{persist(localStorage,next);setEntries(next);setReps("");setMessage(`${entry.exercise}: ${entry.weightLb} lb × ${entry.reps} reps saved.`);repsInput.current?.focus();}
   catch{setFailure("Could not save this set. Your browser storage may be blocked or full. Your inputs are still here; try again.");}
  }
+ const last=lastFor(entries,exercise);
  const days=new Set(entries.map(e=>new Date(e.createdAt).toLocaleDateString())).size;
  return <main>
   <header><a className="brand" href="/" aria-label="Repbook home"><span className="brand-icon">▥</span> repbook<span className="brand-dot">.</span></a><span className="header-note">YOUR TRAINING, ON RECORD</span></header>
@@ -23,6 +24,7 @@ export default function Home() {
    <div className="form-card"><div className="section-top"><span className="eyebrow">TODAY’S WORK</span><span className="tag">WORKOUT LOG</span></div><h2>Log a set</h2><p className="muted">A few numbers. A little more progress.</p>
     <form onSubmit={save} noValidate>
      <label htmlFor="exercise">Exercise</label><input id="exercise" value={exercise} maxLength={80} placeholder="e.g. Dumbbell chest press" onChange={e=>setExercise(e.target.value)} aria-invalid={!!errors.exercise} aria-describedby={errors.exercise?"exercise-error":undefined}/>{errors.exercise&&<p id="exercise-error" className="error">{errors.exercise}</p>}
+     <div aria-live="polite">{last&&<p className="last">Last time ({new Date(last.createdAt).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}): <strong>{last.weightLb} lb × {last.reps} reps</strong></p>}</div>
      <div className="fields"><div><label htmlFor="weight">Weight <span className="muted">(lb)</span></label><input id="weight" type="text" inputMode="decimal" value={weight} placeholder="0" onChange={e=>setWeight(e.target.value)} aria-invalid={!!errors.weight} aria-describedby={errors.weight?"weight-error":undefined}/>{errors.weight&&<p id="weight-error" className="error">{errors.weight}</p>}</div><div><label htmlFor="reps">Reps</label><input id="reps" ref={repsInput} type="text" inputMode="numeric" value={reps} placeholder="0" onChange={e=>setReps(e.target.value)} aria-invalid={!!errors.reps} aria-describedby={errors.reps?"reps-error":undefined}/>{errors.reps&&<p id="reps-error" className="error">{errors.reps}</p>}</div></div>
      <button disabled={!ready||blocked} type="submit">＋ Save set</button>
      <p role="status" className="success">{message}</p>{failure&&<p role="alert" className="error">{failure}</p>}

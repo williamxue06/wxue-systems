@@ -27,3 +27,10 @@ A sample set was entered in the local preview and in this browser on the public 
 Deployed November 19, 2026: https://repbook-workout-log.vercel.app/
 
 Vercel reported Deployed to Production for project `repbook-workout-log`, using the repository’s `app` root directory. The public app loaded, saved Cable lateral raise at 17.5 lb for 10 reps, and retained the entry after refreshing. This is an agent verification, not a completed student usability session.
+
+## Last time box (S5) — November 30, 2026
+
+- Vitest: eight tests pass (the six above plus two for `lastFor`: newest match ignoring case and spaces; nothing for a blank or new exercise).
+- Production build: `next build --webpack` passes, including TypeScript checks.
+- Browser (student, local dev server): saved Chest Press, 100 lb, 10 reps; the "Last time (Nov 30, 2:45 PM): 100 lb × 10 reps" box appeared under Exercise, and reps cleared for the next set.
+- Not yet checked in the browser: the box disappearing for a new exercise (covered by a test), and the live site (needs redeploy).
