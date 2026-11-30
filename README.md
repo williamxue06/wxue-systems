@@ -17,8 +17,12 @@ Context updated November 19, 2026, after three interviews confirmed difficulty r
 | Live app | [Repbook workout log](https://repbook-workout-log.vercel.app/) |
 | Requirements | [discovery/requirements.md](discovery/requirements.md) |
 | v1 spec | [specs/v1-spec.md](specs/v1-spec.md) |
-| Process flow | [design/process-flow.md](design/process-flow.md) |
+| Process flow | [design/flow.md](design/flow.md) |
 | User stories | [specs/user-stories.md](specs/user-stories.md) |
+| v1 task checklist | [specs/v1-tasks.md](specs/v1-tasks.md) |
+| Mockups and design decision | [design/mockups/](design/mockups/), [design/decision.md](design/decision.md) |
+| Usability test | [design/usability-test-1.md](design/usability-test-1.md) |
+| Lab 4 reflection | [labs/lab-04/reflection.md](labs/lab-04/reflection.md) |
 | Architecture diagram | Planned for Sprint 2 |
 | Data model | Planned for Sprint 2 |
 | AI feature eval | Planned for Sprint 2 |

@@ -9,7 +9,7 @@
 - Project context and public app link: [README](../README.md).
 - Three anonymized interviews: [Participant 1](../discovery/interview-1.md), [Participant 2](../discovery/interview-2.md), [Participant 3](../discovery/interview-3.md).
 - [Requirements summary](../discovery/requirements.md), including the problem, job to be done, persona, riskiest assumption, and MVP scope.
-- [User stories and acceptance criteria](../specs/user-stories.md), [process flow](../design/process-flow.md), and [version 1 spec](../specs/v1-spec.md).
+- [User stories and acceptance criteria](../specs/user-stories.md), [process flow](../design/flow.md), and [version 1 spec](../specs/v1-spec.md).
 - [App](../app/src/app/page.tsx) with exercise, weight, and rep entry, dated history, validation, and browser-local persistence.
 - [Six automated tests](../app/src/lib/log.test.ts) and [verification report](../specs/v1-verification.md), including the successful production build and public-site save/refresh check.
 - [Public deployment](https://repbook-workout-log.vercel.app/).

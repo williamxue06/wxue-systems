@@ -64,7 +64,7 @@ Proposed validation: ask the three participants to log an exercise and find its 
 | FR-1 | Accept an exercise, weight in pounds and reps for one performed set. | Must | [P1](interview-1.md), [P3](interview-3.md) |
 | FR-2 | Save a dated entry, confirm the save and retain the entry after refresh in the same browser. | Must | [P1](interview-1.md), [P2](interview-2.md) support keeping history. Dating, confirmation and same-browser persistence are design decisions. |
 | FR-3 | Display saved results with exercise, date, weight and reps. | Must | [P1](interview-1.md), [P2](interview-2.md), [P3](interview-3.md) |
-| FR-4 | Show the previous result beside the new entry fields. | Could | [P1](interview-1.md) |
+| FR-4 | Show the previous result beside the new entry fields. | Should | [P1](interview-1.md). Moved into version 1 after the Lab 4 mockup comparison; see [design decision](../design/decision.md). |
 
 ## Non-functional requirements
 
@@ -74,19 +74,20 @@ Proposed validation: ask the three participants to log an exercise and find its 
 
 ## MVP scope
 
-**In** — FR-1 through FR-3 and NFR-1. **Out** — FR-4 and the deferred features below. The first release uses history to retrieve previous results.
+**In** — FR-1 through FR-4 and NFR-1. **Out** — the deferred features below. FR-4 was originally out of scope and was added after the Lab 4 design decision chose a "Last time" display beside the form.
 
 - Enter an exercise, weight in pounds, and reps.
 - Save a dated entry and show a clear confirmation.
 - View workout history with the exercise, weight, reps, and date.
 - Keep saved entries after refreshing in the same browser.
 - Use a phone-friendly layout with minimal setup.
+- Show the last result for the typed exercise beside the form.
 
-Each saved entry represents one performed set. Users can add more entries for additional sets. History provides access to previous results; an inline previous-result display remains a future enhancement.
+Each saved entry represents one performed set. Users can add more entries for additional sets. Previous results appear both in history and in a "Last time" box beside the form.
 
 ## Deferred features
 
-Inline previous results, rest timers, repeat-session shortcuts, exercise swaps, progression recommendations, charts, accounts, cloud synchronization, and AI features. These requests are recorded but are not all necessary for the first version.
+Rest timers, repeat-session shortcuts, optional saved workout days (for example Chest Day), exercise swaps, progression recommendations, charts, accounts, cloud synchronization, and AI features. These requests are recorded but are not all necessary for the first version.
 
 ## Limits and implementation decisions
 

@@ -30,6 +30,9 @@ taps between sets, which supports [Participant 3](../discovery/interview-3.md)'s
 Typing still works for bigger changes. A weakness: there is no shortcut for logging an identical set; mockup C's
 "Repeat last set" would be a faster accelerator and could be added later.
 
+**Build note (Nov 30):** the first build of this design adds the "Last time" box only. The +/− steppers are deferred to
+keep the change small, so heuristic #7 is only partly met until they are added.
+
 ## Idea for later: optional workout days
 
 The student's idea, in their words:
