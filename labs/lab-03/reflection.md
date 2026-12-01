@@ -2,11 +2,11 @@
 
 ## 1. What the evidence mix tells me
 
-The notes have 2 said, 2 did, and 2 paid entries. The receipt photo, group chat, and Venmo requests give me a concrete example of the current workflow. The outstanding $38 and the estimated tracking time show what the problem costs J.M. His concern about separate accounts gives me a question to explore with other roommates.
+The notes have 2 said, 2 did, and 2 paid entries. The receipt photo, group chat, and Venmo requests give me a concrete example of the current workflow. The outstanding $38 and the estimated tracking time show what the problem costs J.M. His comments about small purchases show how awkward it can feel to ask for repayment.
 
 ## 2. Checking the AI synthesis
 
-The evidence check found no unsupported items to strike out. The 30 to 45 minutes came from J.M.’s estimate. The $38 came from one outstanding request. The separate-app comment describes J.M.’s view, so it would take more interviews to know whether other households have the same concern.
+The evidence check found no unsupported items to strike out. The 30 to 45 minutes came from J.M.’s estimate. The $38 came from one outstanding request. The comment about automatically texting roommates describes what J.M. would like to try. Whether it would help him get repaid is still an open question.
 
 ## 3. Riskiest assumption and smallest test
 
