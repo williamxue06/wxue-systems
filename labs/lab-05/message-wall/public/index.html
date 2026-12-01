@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Message Wall</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+    form { display: flex; gap: 0.5rem; }
+    input { flex: 1; padding: 0.5rem; font-size: 1rem; }
+    button { padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; }
+    #error { color: #b00020; min-height: 1.2em; }
+    ul { list-style: none; padding: 0; }
+    li { border: 1px solid #ddd; border-radius: 6px; padding: 0.6rem 0.8rem; margin-bottom: 0.5rem; }
+    time { display: block; color: #666; font-size: 0.8rem; margin-top: 0.25rem; }
+  </style>
+</head>
+<body>
+  <h1>Digital Message Wall</h1>
+
+  <form id="post-form">
+    <input id="message-input" type="text" maxlength="280" placeholder="Write a message..." autocomplete="off">
+    <button type="submit">Post</button>
+  </form>
+  <p id="error"></p>
+
+  <ul id="message-list"></ul>
+
+  <script>
+    const form = document.getElementById('post-form');
+    const input = document.getElementById('message-input');
+    const list = document.getElementById('message-list');
+    const errorBox = document.getElementById('error');
+
+    // Ask the server for all messages, then draw them on the page.
+    async function loadMessages() {
+      const response = await fetch('/messages');
+      const messages = await response.json();
+
+      list.innerHTML = ''; // clear the old list
+      if (messages.length === 0) {
+        list.innerHTML = '<li>No messages yet. Be the first!</li>';
+        return;
+      }
+      for (const message of messages) {
+        const item = document.createElement('li');
+        item.textContent = message.content; // textContent = shown as plain text, never run as code
+
+        const time = document.createElement('time');
+        time.textContent = new Date(message.created_at).toLocaleString();
+        item.appendChild(time);
+
+        list.appendChild(item);
+      }
+    }
+
+    // When Post is clicked (or Enter is pressed), send the message to the server.
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault(); // stop the browser from reloading the page
+      errorBox.textContent = '';
+
+      const response = await fetch('/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content: input.value }),
+      });
+
+      if (!response.ok) {
+        const data = await response.json();
+        errorBox.textContent = data.error;
+        return;
+      }
+
+      input.value = '';
+      loadMessages(); // refresh the list so the new message appears
+    });
+
+    loadMessages(); // show existing messages when the page first opens
+  </script>
+</body>
+</html>
