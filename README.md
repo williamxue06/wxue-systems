@@ -24,7 +24,8 @@ Context updated November 19, 2026, after three interviews confirmed difficulty r
 | Usability test | [design/usability-test-1.md](design/usability-test-1.md) |
 | Lab 4 reflection | [labs/lab-04/reflection.md](labs/lab-04/reflection.md) |
 | Architecture diagram | Planned for Sprint 2 |
-| Data model | Planned for Sprint 2 |
+| Data model | [Lab 6 ERD and normalization check](architecture/erd.md) |
+| Lab 6 | [Supabase setup, verification and deployment](labs/lab-06/README.md) |
 | AI feature eval | Planned for Sprint 2 |
 
 ## Folders
@@ -42,6 +43,6 @@ Context updated November 19, 2026, after three interviews confirmed difficulty r
 
 ## Run the workout log
 
-From `app/`, run `pnpm install`, then `pnpm dev` and open the printed local URL. Use `pnpm test` for automated checks and `pnpm build` for a production build. npm equivalents are also available for scripts.
+Complete the [Lab 6 Supabase setup](labs/lab-06/README.md) and configure `app/.env.local`. From `app/`, run `pnpm install`, then `pnpm dev` and open the printed local URL. Use `pnpm test` for automated checks and `pnpm build` for a production build. npm equivalents are also available for scripts.
 
-For Vercel deployment, import this GitHub repo, set the Root Directory to `app`, and use the Next.js preset. Link the verified public deployment above afterward. The app does not require environment variables for Sprint 1.
+For Vercel deployment, import this GitHub repo, set the Root Directory to `app`, and use the Next.js preset. Link the verified public deployment above afterward. Set the Supabase environment variables before deploying the Lab 6 build.
