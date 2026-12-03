@@ -17,8 +17,8 @@ Use the walkthrough in [README.md](README.md). Record what you observed after ea
 | Invalid and valid form values | Pending | Invalid values stay visible with field errors and create no row. A weight of 0 is accepted. |
 | Browser log import, if applicable | Pending | An explicit import preserves dates and values and a repeat import does not duplicate sets in that account. |
 | 375px layout and keyboard | Pending | Form and history fit without horizontal scrolling. Inputs remain labelled and the save flow returns focus to Reps. |
-| Vercel verification | Pending | The deployed build supports sign-in, persistence and lookup. |
-| GitHub submission | Pending | Committed files and the verified deployment link open from GitHub. |
+| Vercel verification | Production build was Ready. The public site displayed the Repbook sign-in form and its lookup route returned five squat suggestions. The user signed in as Account A on the live site and confirmed that Lab A step-up appeared in History. | The deployed build supports sign-in, persistence and lookup. |
+| GitHub submission | Lab implementation pushed to GitHub. Course submission is pending. | Committed files and the verified deployment link open from GitHub. |
 
 ## Local checks already run
 
@@ -46,6 +46,6 @@ Use the walkthrough in [README.md](README.md). Record what you observed after ea
 
 ## Deployment and submission
 
-- Commit link
-- Vercel URL
-- Date verified
+- [GitHub implementation commit](https://github.com/williamxue06/wxue-systems/commit/1365e4756e388620aae8885855dc3011b647945a)
+- [Vercel production site](https://repbook-workout-log.vercel.app/)
+- Deployment and public lookup verified December 3, 2026.
