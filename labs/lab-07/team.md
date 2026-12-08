@@ -8,8 +8,8 @@ My professor approved completing the remaining team exercise individually becaus
 
 ## Part A
 
-- [#1 Add a stats line: added this week, daily problems not solved](https://github.com/williamxue06/lab07-wx/pull/1), opened by my partner (`judebrennan`) from `feature/jb-stats-line`.
-- Status: open, not merged. It has no reviews or comments yet.
+- My partner's pull request: [#1 Add a stats line: added this week, daily problems not solved](https://github.com/williamxue06/lab07-wx/pull/1), from `feature/jb-stats-line`. Status: open, not merged, no reviews or comments yet.
+- My pull request: [#4 Add a dark mode toggle](https://github.com/williamxue06/lab07-wx/pull/4), from `feature/wx-dark-mode`. Status: open, not merged, no reviews or comments yet.
 
 ## Part B: merge conflict
 
