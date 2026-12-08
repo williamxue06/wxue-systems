@@ -4,7 +4,7 @@ export function validate(exercise: string, weight: string, reps: string) {
   const errors: Record<string,string> = {};
   if (!exercise.trim() || exercise.trim().length > 80) errors.exercise = "Enter an exercise name (1–80 characters).";
   if (!weight.trim() || !Number.isFinite(Number(weight)) || Number(weight) < 0 || Number(weight) > 2000 || !/^\d+(\.\d{1,2})?$/.test(weight.trim())) errors.weight = "Enter a weight from 0 to 2000 lb, with up to two decimals.";
-  if (!reps.trim() || Number(reps) < 1 || Number(reps) > 1000) errors.reps = "Enter a whole number of reps from 1 to 1000.";
+  if (!reps.trim() || !/^\d+$/.test(reps.trim()) || Number(reps) < 1 || Number(reps) > 1000) errors.reps = "Enter a whole number of reps from 1 to 1000.";
   return errors;
 }
 export function readEntries(raw: string | null): Entry[] {
