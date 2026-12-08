@@ -23,6 +23,14 @@ Status: approved by me on Dec 8. Jude has not replied to either comment or pushe
 
 [#4 Add a dark mode toggle](https://github.com/williamxue06/lab07-wx/pull/4), from `feature/wx-dark-mode`. Status: open, not merged. It has not been reviewed, since Jude could not take part; GitHub does not let an author approve their own pull request. GitHub shows no merge conflicts.
 
+### Part A requirements not completed
+
+Because of the individual-work exception, these Part A steps were not completed and are left as they are:
+
+- Jude did not review my pull request (#4): no line comments and no Approve or Request changes.
+- Jude did not respond to my two comments on #1 or push a fix.
+- Neither #1 nor #4 has been merged with Squash and merge.
+
 ## Part B: merge conflict
 
 Both branches were created from the same version of `main`, and each changed the same `<h1>` title in `index.html` (originally "My Daily Problem Tracker").

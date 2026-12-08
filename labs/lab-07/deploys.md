@@ -15,7 +15,7 @@
 
 ## Rollback
 
-Pending: the rollback has not been done yet. I will fill this in after doing it in Vercel.
+Pending: the rollback in Vercel has not been recorded yet. This section will be filled in with the actual results once it is done.
 
 - Rolled back to: (deployment URL)
 - What the live site showed after rollback:
