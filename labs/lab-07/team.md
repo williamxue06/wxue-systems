@@ -4,7 +4,7 @@ Team repository: https://github.com/williamxue06/lab07-wx
 
 ## Individual completion
 
-My professor approved completing the remaining team work individually because my partner had storage limitations. I created and merged both Part B branches and pull requests myself.
+My professor approved completing the remaining team work individually because my partner, Jude (`judebrennan`), had storage limitations. I created and merged both Part B branches and pull requests myself.
 
 ## Part A
 
@@ -12,16 +12,16 @@ My professor approved completing the remaining team work individually because my
 
 [#1 Add a stats line: added this week, daily problems not solved](https://github.com/williamxue06/lab07-wx/pull/1), from `feature/jb-stats-line`.
 
-I checked out the branch with `gh pr checkout 1`, tested it in the browser, and submitted a review on Dec 8 with two line comments on `index.html`. The review was submitted as a comment, not as Approve or Request changes.
+I checked out the branch with `gh pr checkout 1`, tested it in the browser, and on Dec 8 submitted a review with two line comments on `index.html`. I then submitted a second review that approved the pull request.
 
 - [Question, line 228](https://github.com/williamxue06/lab07-wx/pull/1#discussion_r4848019389): "Was there a reason you chose to count the last seven days instead of resetting the count at the beginning of each week?"
 - [Suggestion, line 270](https://github.com/williamxue06/lab07-wx/pull/1#discussion_r4848022720): "I think it would look cleaner if the message about unsolved daily problems was hidden when the count is zero, since there are no daily problems left to solve."
 
-Status: my partner has not replied to either comment or pushed changes. The pull request is open and not merged.
+Status: approved by me on Dec 8. Jude has not replied to either comment or pushed changes, so my suggestion is not applied. GitHub shows no merge conflicts. The pull request is open and not merged yet.
 
 ### My pull request
 
-[#4 Add a dark mode toggle](https://github.com/williamxue06/lab07-wx/pull/4), from `feature/wx-dark-mode`. Status: open, not merged. It has not been reviewed, since my partner could not take part; GitHub does not let an author approve their own pull request.
+[#4 Add a dark mode toggle](https://github.com/williamxue06/lab07-wx/pull/4), from `feature/wx-dark-mode`. Status: open, not merged. It has not been reviewed, since Jude could not take part; GitHub does not let an author approve their own pull request. GitHub shows no merge conflicts.
 
 ## Part B: merge conflict
 
