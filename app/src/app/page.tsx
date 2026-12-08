@@ -132,6 +132,7 @@ function WorkoutLog({ owner }: { owner: string }) {
  }
  const last=lastFor(entries,exercise);
  const days=new Set(entries.map(e=>new Date(e.createdAt).toLocaleDateString())).size;
+ const todayKey=new Date().toLocaleDateString(); const today=entries.filter(e=>new Date(e.createdAt).toLocaleDateString()===todayKey).length;
  return (
   <section className="workspace" aria-label="Gym workout log">
    <div className="form-card"><div className="section-top"><span className="eyebrow">TODAY’S WORK</span><span className="tag">WORKOUT LOG</span></div><h2>Log a set</h2><p className="muted">A few numbers. A little more progress.</p>
@@ -152,7 +153,7 @@ function WorkoutLog({ owner }: { owner: string }) {
      <button type="button" className="secondary-button" onClick={importLog} disabled={busy}>Import browser-saved sets</button>
     </div>}
    </div>
-   <div className="history-panel"><div className="history-heading"><div><p className="eyebrow">THE WORK ADDS UP</p><h2>Your history</h2></div><span className="count">{entries.length} {entries.length===1?"set":"sets"} · {days} {days===1?"day":"days"}</span></div>
+   <div className="history-panel"><div className="history-heading"><div><p className="eyebrow">THE WORK ADDS UP</p><h2>Your history</h2></div><span className="count">{entries.length} {entries.length===1?"set":"sets"} · {days} {days===1?"day":"days"} · {today} today</span></div>
     {loadError ? <div className="empty">
      <p role="alert">Could not load your log. Check your connection and try again.</p>
      <button type="button" className="secondary-button" onClick={() => { setLoadError(false); setLoadAttempt(n => n + 1); }}>
