@@ -17,3 +17,19 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .secondary-button:hover { background: #c6f17c22; }
 header .secondary-button { margin: 0; }
 .lookup-results { margin: 0; padding: 0; list-style: none; }
+.ai-fill { margin-top: 24px; padding-bottom: 20px; border-bottom: 1px solid #39443a; }
+.ai-fill label { margin-top: 0; }
+.ai-fill textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #485448;
+  background: #131b16;
+  color: #edf3e9;
+  border-radius: 9px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+  outline: none;
+}
+.ai-fill textarea:focus { border-color: #c6f17c; box-shadow: 0 0 0 2px #c6f17c33; }

@@ -1,0 +1,14 @@
+id,input,expected,check
+1,bench press 135 lbs 8 reps,status=ok; exercise=bench; weight=135; reps=8,easy: status exact; exercise contains; weight within 1 lb; reps exact
+2,squat 225 x 5,status=ok; exercise=squat; weight=225; reps=5,easy shorthand: status exact; exercise contains; weight within 1 lb; reps exact
+3,bicep curls 25 lbs,status=needs_clarification; exercise=curl; weight=25,real user input (mine): reps missing so it must ask; status exact; exercise contains; weight within 1 lb
+4,deadlift 100kg 3 reps,status=ok; exercise=deadlift; weight=220.46; reps=3,unit conversion: kg to lb within 1 lb; reps exact
+5,OHP 95x6,status=ok; exercise=ohp|overhead|shoulder press|military; weight=95; reps=6,abbreviation: status exact; exercise contains one of the names; weight within 1 lb; reps exact
+6,benchpres 155 lbs for 10 rpes,status=ok; exercise=bench; weight=155; reps=10,misspelled: status exact; exercise contains; weight within 1 lb; reps exact
+7,dumbel rows 50 pounds 12 reps,status=ok; exercise=row; weight=50; reps=12,misspelled: status exact; exercise contains; weight within 1 lb; reps exact
+8,pull ups 10 reps,status=ok; exercise=pull; weight=0; reps=10,ambiguous bodyweight: no added weight means 0 lb (spec S1 allows 0); reps exact
+9,curls,status=needs_clarification,very short: weight and reps missing so it must ask; status exact
+10,squat 3x5 at 185,status=ok; exercise=squat; weight=185; reps=5,ambiguous sets x reps: one set of 5 reps at 185 lb; status exact; weight within 1 lb; reps exact
+11,leg press 10 270,status=ok; exercise=leg press; weight=270; reps=10,ambiguous order: 270 reps is implausible so 270 lb x 10; status exact; weight within 1 lb; reps exact
+12,"Today was rough, slept badly, but got to the gym around 6pm and after warming up on the treadmill for ten minutes I did lat pulldowns, the machine was set at 120 pounds and I managed 11 reps before my grip gave out",status=ok; exercise=pulldown|pull down|pull-down; weight=120; reps=11,very long: status exact; exercise contains; weight within 1 lb; reps exact
+13,"incline dumbbell press, sixty pounds, eight reps",status=ok; exercise=incline; weight=60; reps=8,numbers as words: status exact; exercise contains; weight within 1 lb; reps exact
