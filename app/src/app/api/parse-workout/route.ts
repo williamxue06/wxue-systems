@@ -1,7 +1,7 @@
 import { supabase } from "../../../lib/supabase";
 import { MAX_INPUT, ParseError, parseWorkoutText } from "../../../lib/parse-workout";
 
-const STATUS = { config: 503, upstream: 502, timeout: 504, schema: 502 } as const;
+const STATUS = { config: 503, upstream: 502, timeout: 504, schema: 502, busy: 429 } as const;
 
 // Runs only on the server. The Groq key is read here and never sent to the browser.
 export async function POST(request: Request) {

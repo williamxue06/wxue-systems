@@ -37,7 +37,7 @@ export type Usage = { inputTokens: number; outputTokens: number };
 
 /** Errors whose message is safe to show the user. `kind` picks the HTTP status. */
 export class ParseError extends Error {
-  constructor(public kind: "config" | "upstream" | "timeout" | "schema", message: string) {
+  constructor(public kind: "config" | "upstream" | "timeout" | "schema" | "busy", message: string) {
     super(message);
   }
 }
@@ -73,6 +73,9 @@ export async function parseWorkoutText(text: string, options: {
   } catch {
     if (timeout.aborted) throw new ParseError("timeout", "The AI took too long to answer. Try again or enter your set by hand.");
     throw new ParseError("upstream", "Could not reach the AI service. Try again or enter your set by hand.");
+  }
+  if (response.status === 429) {
+    throw new ParseError("busy", "AI fill is busy right now. Wait a minute and try again, or enter your set by hand.");
   }
   if (!response.ok) {
     throw new ParseError("upstream", "The AI service returned an error. Try again or enter your set by hand.");

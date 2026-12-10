@@ -85,6 +85,13 @@ describe("AI workout parser route", () => {
     expect((await response.json()).error).toContain("by hand");
   });
 
+  it("returns 429 with a wait message when Groq is rate limited", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("slow down", { status: 429 })));
+    const response = await call("squat 225 x 5");
+    expect(response.status).toBe(429);
+    expect((await response.json()).error).toContain("Wait a minute");
+  });
+
   it.each([
     ["not JSON", "here is your set: squat"],
     ["wrong shape", { exercise: "Squat" }],

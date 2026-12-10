@@ -25,6 +25,20 @@ if (!apiKey) {
 }
 const label = process.argv.slice(2).join(" ").trim() || "unlabeled run";
 
+// Groq's free tier allows only a few thousand tokens per minute. When it answers
+// 429, wait as long as its retry-after header says and try again (at most 3 times),
+// so a rate limit is never counted as a wrong answer.
+const sleep = (ms: number) => new Promise(done => setTimeout(done, ms));
+const patientFetch: typeof fetch = async (url, init) => {
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetch(url, init);
+    if (response.status !== 429 || attempt === 3) return response;
+    const wait = Math.min(Number(response.headers.get("retry-after")) || 20, 65);
+    console.log(`  (rate limited by Groq; waiting ${wait}s, retry ${attempt + 1} of 3)`);
+    await sleep(wait * 1000);
+  }
+};
+
 // Minimal CSV reader: commas, double-quoted fields, "" escapes.
 function parseCsv(text: string): string[][] {
   const rows: string[][] = [];
@@ -84,7 +98,7 @@ async function main() {
   for (const [id, input, expected] of rows) {
     let verdict: string, detail: string;
     try {
-      const { result, usage } = await parseWorkoutText(input, { apiKey, model });
+      const { result, usage } = await parseWorkoutText(input, { apiKey, model, fetchImpl: patientFetch });
       inputTokens += usage.inputTokens;
       outputTokens += usage.outputTokens;
       const problems = grade(expected, result);
