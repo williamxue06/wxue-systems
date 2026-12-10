@@ -5,6 +5,7 @@ import { loadLog, saveSets, supabase } from "../lib/supabase";
 import { SignIn } from "./account";
 import { ExerciseLookup } from "./exercise-lookup";
 import { AiFill } from "./ai-fill";
+import { Plans } from "./plans";
 
 export default function Home() {
  const [owner, setOwner] = useState<string | null | undefined>(undefined);
@@ -131,13 +132,19 @@ function WorkoutLog({ owner }: { owner: string }) {
    setBusy(false);
   }
  }
+ // Plans and AI fill both only fill the form; the lifter still checks the values and selects Save set.
+ function fillForm(values: { exercise: string; weight: string; reps: string }) {
+  setExercise(values.exercise); setWeight(values.weight); setReps(values.reps);
+  setErrors({}); setMessage(""); setFailure("");
+ }
  const last=lastFor(entries,exercise);
  const days=new Set(entries.map(e=>new Date(e.createdAt).toLocaleDateString())).size;
  const todayKey=new Date().toLocaleDateString(); const today=entries.filter(e=>new Date(e.createdAt).toLocaleDateString()===todayKey).length;
  return (
   <section className="workspace" aria-label="Gym workout log">
    <div className="form-card"><div className="section-top"><span className="eyebrow">TODAY’S WORK</span><span className="tag">WORKOUT LOG</span></div><h2>Log a set</h2><p className="muted">A few numbers. A little more progress.</p>
-    <AiFill onFill={values=>{setExercise(values.exercise);setWeight(values.weight);setReps(values.reps);setErrors({});setMessage("");setFailure("");}} />
+    <Plans owner={owner} entries={entries} onFill={fillForm} />
+    <AiFill onFill={fillForm} />
     <form onSubmit={save} noValidate>
      <fieldset disabled={busy}>
      <label htmlFor="exercise">Exercise</label><input id="exercise" value={exercise} maxLength={80} placeholder="e.g. Dumbbell chest press" onChange={e=>setExercise(e.target.value)} aria-invalid={!!errors.exercise} aria-describedby={errors.exercise?"exercise-error":undefined}/>{errors.exercise&&<p id="exercise-error" className="error">{errors.exercise}</p>}
