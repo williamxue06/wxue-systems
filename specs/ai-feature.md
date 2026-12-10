@@ -27,4 +27,31 @@ the lifter sees a clear message and can still type the set by hand, as before.
 
 ## Cost estimate
 
-_Filled in from the eval token counts below._
+Token counts come from the eval run with the current prompt (run 5 in [ai-eval-results.md](ai-eval-results.md),
+prompt v3): 7,032 input and 990 output tokens over 16 calls, an average of **440 input and 62 output tokens per call**.
+The output count includes the model's short reasoning, which Groq bills as output.
+
+Price: Groq on-demand rate for `openai/gpt-oss-20b`, from Groq's model page
+(console.groq.com/docs/model/openai/gpt-oss-20b, checked 2026-12-10): **$0.17 per million input tokens and $0.36 per
+million output tokens**.
+
+| | Calculation | Cost |
+|---|---|---|
+| Per call | 440 × $0.17/1M + 62 × $0.36/1M = $0.0000748 + $0.0000223 | **≈ $0.000097** |
+| Per day (20 uses) | 20 × $0.000097 | ≈ $0.0019 |
+| Per month (20 uses/day × 30 days = 600 calls) | 600 × $0.000097 | **≈ $0.06** |
+| One full eval run (16 calls, measured) | | $0.0016 |
+
+Notes:
+- Some third-party price trackers list a lower rate ($0.075 in / $0.30 out per million), which would give about
+  $0.03 per month. I used Groq's own page, which gives the higher number.
+- On Groq's free plan these calls are not billed at all; the free plan's limit is the constraint instead. This key
+  allowed 8,000 tokens per minute, about 15 parses per minute at ~500 tokens each. Run 3 hit that limit, and the
+  route now answers with a "busy, wait a minute" message when it happens.
+- The injection defense (prompt v3) added about 56 input tokens per call, roughly $0.0000095 per call, or under a
+  cent per month at this volume.
+
+**Is it worth it?** At about six cents a month for 20 uses a day, cost is not the deciding factor. The real cost is a
+wrong value reaching the log, and the design keeps that low because the lifter reviews every field before saving.
+Whether it saves enough typing to matter is a question for real lifters at the gym. Before moving to a paid plan,
+set a monthly spend limit in the Groq console's billing settings.
