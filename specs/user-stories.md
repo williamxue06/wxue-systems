@@ -60,3 +60,23 @@ Acceptance criteria:
 - WHEN a new set is saved, THE SYSTEM SHALL update the "Last time" box to that set without a page refresh.
 - WHEN the lifter selects "Use these numbers" in the Last time box, THE SYSTEM SHALL fill the weight and reps
   fields with that set's values and SHALL NOT save until the lifter selects Save set.
+
+### S6 (FR-5): Save and use workout plans
+As a **lifter**, I want **to save the exercises I always do together as a named plan with target numbers** so that
+**I can fill in each set quickly instead of typing the same exercises every time**.
+
+Acceptance criteria:
+- WHEN the lifter saves a plan with a name of 1 to 40 characters and 1 to 30 exercises, each with a nonblank name of up
+  to 80 characters, a target weight from 0 through 2000 lb with at most two decimals, target reps from 1 through 1000,
+  and target sets from 1 through 20, THE SYSTEM SHALL store the plan in the lifter's account and list it by name.
+- IF the plan name is blank or already used by another of the lifter's plans (ignoring capital letters), or any
+  exercise row is invalid, THE SYSTEM SHALL show an error, keep what was typed, and save nothing.
+- WHEN the lifter edits a plan and saves, THE SYSTEM SHALL replace its name and exercises completely, or change nothing
+  if the save fails.
+- WHEN the lifter starts a plan, THE SYSTEM SHALL list its exercises above the set form with "N of M sets today", where
+  N counts today's saved sets whose exercise matches (ignoring capital letters and extra spaces).
+- WHEN the lifter selects an exercise in the started plan, THE SYSTEM SHALL fill the Exercise, Weight and Reps fields
+  with its targets and SHALL NOT save until the lifter selects Save set.
+- WHEN the lifter deletes a plan and confirms, THE SYSTEM SHALL remove the plan and SHALL NOT change any logged sets.
+- IF plans cannot be loaded or saved, THE SYSTEM SHALL say so and still allow logging a single set without a plan.
+- THE SYSTEM SHALL show plans only to the account that created them.

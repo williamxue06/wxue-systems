@@ -65,6 +65,7 @@ Proposed validation: ask the three participants to log an exercise and find its 
 | FR-2 | Save a dated entry, confirm the save and retain the entry after refresh in the same browser. | Must | [P1](interview-1.md), [P2](interview-2.md) support keeping history. Dating, confirmation and same-browser persistence are design decisions. |
 | FR-3 | Display saved results with exercise, date, weight and reps. | Must | [P1](interview-1.md), [P2](interview-2.md), [P3](interview-3.md) |
 | FR-4 | Show the previous result beside the new entry fields. | Should | [P1](interview-1.md). Moved into version 1 after the Lab 4 mockup comparison; see [design decision](../design/decision.md). |
+| FR-5 | Let a signed-in lifter save optional named plans (for example Chest Day) listing exercises with target weight, reps and number of sets, and use a plan to fill the set form. | Should | [Usability test 1](../design/usability-test-1.md) change #1; the saved workout days idea in the [design decision](../design/decision.md). Added in Sprint 2. |
 
 ## Non-functional requirements
 

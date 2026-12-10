@@ -23,3 +23,27 @@ create policy sets_insert_own on public.exercise_sets for insert to authenticate
   with check ((select auth.uid()) = owner_id);
 
 commit;
+
+-- Saved workout plans (S6 / FR-5). First applied with saved-plans.sql.
+begin;
+
+grant select, insert, update, delete on public.plans, public.plan_exercises to authenticated;
+grant execute on function public.save_plan(uuid, text, jsonb) to authenticated;
+
+create policy plans_read_own on public.plans for select to authenticated
+  using ((select auth.uid()) = owner_id);
+create policy plans_insert_own on public.plans for insert to authenticated
+  with check ((select auth.uid()) = owner_id);
+create policy plans_update_own on public.plans for update to authenticated
+  using ((select auth.uid()) = owner_id) with check ((select auth.uid()) = owner_id);
+create policy plans_delete_own on public.plans for delete to authenticated
+  using ((select auth.uid()) = owner_id);
+
+create policy plan_exercises_read_own on public.plan_exercises for select to authenticated
+  using ((select auth.uid()) = owner_id);
+create policy plan_exercises_insert_own on public.plan_exercises for insert to authenticated
+  with check ((select auth.uid()) = owner_id);
+create policy plan_exercises_delete_own on public.plan_exercises for delete to authenticated
+  using ((select auth.uid()) = owner_id);
+
+commit;

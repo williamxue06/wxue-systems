@@ -23,10 +23,30 @@ erDiagram
         integer reps
         timestamptz created_at
     }
+    AUTH_USERS ||--o{ PLANS : owns
+    PLANS ||--|{ PLAN_EXERCISES : lists
+    PLANS {
+        uuid id PK
+        uuid owner_id FK
+        text name
+        timestamptz created_at
+    }
+    PLAN_EXERCISES {
+        uuid plan_id PK, FK
+        integer position PK
+        uuid owner_id FK
+        text exercise
+        numeric target_weight_lb
+        integer target_reps
+        integer target_sets
+    }
 ```
 
 - `workouts` has one row per owner and local date. Both `id` and `(owner_id, workout_date)` identify a workout.
 - `exercise_sets` stores one performed set per row. The composite foreign key `(workout_id, owner_id)` must match the same pair in `workouts`. A caller cannot attach one account's set to another account's workout, even with a valid workout ID.
+- `plans` holds a lifter's optional named plans (for example Chest Day). Names are unique per owner, ignoring capital letters.
+- `plan_exercises` holds each plan's exercises in order, with target weight, reps and number of sets. Like sets, it repeats the owner and uses the composite foreign key `(plan_id, owner_id)`, so one account's exercises cannot be attached to another account's plan. Deleting a plan deletes its exercises but never touches logged sets: plans and sets are not linked, and plan progress is computed by matching exercise names.
+- `save_plan` creates or replaces a plan and its exercises in one transaction, so a failed edit changes nothing.
 - The last-set display matches the trimmed exercise name case-insensitively. The data model retains the spelling the lifter logged. No separate exercise catalog is needed for the free-text form.
 
 ## Normalization check
