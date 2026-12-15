@@ -2,18 +2,7 @@
 
 ## Report
 
-**Plan goal:** No Sprint 2 plan was written. `sprints/` contains only the Sprint 1 plan and review, and no
-`sprint-2-plan.md` appears anywhere in the git history.
-
-**Retrospective goal (written by the student after the sprint ended; not a plan made at the
-start):** My goal was to turn Repbook into a workout tracker that saves workouts to Supabase, lets users create workout plans, and uses AI to help fill in workout entries.
-
-**Retrospective goal, expanded (written by the student after the sprint ended):**
-
-> My goal for Sprint 2 was to improve Repbook by adding online workout storage, saved workout plans, and an AI assistant. I wanted users to access their workout history from different devices, follow saved routines, and log exercises faster. I would consider the sprint complete when users could sign in, save workout sets, view their history, create and start workout plans, and use AI to fill in the workout form for review. I also wanted the automated tests to pass and the app to be available on Vercel. I decided to add more features after thinking about how to make Repbook more useful for lifters. I didn’t record my predicted difficulty before the sprint, but my actual difficulty was 3 out of 5.
-
-**Predicted difficulty:** Not recorded before the sprint. **Actual difficulty:** 3 out of 5 (student's rating, also in
-retro answer 4).
+My goal for Sprint 2 was to improve Repbook by adding online workout storage, saved workout plans, and an AI assistant. I wanted users to access their workout history from different devices, follow saved routines, and log exercises faster. I would consider the sprint complete when users could sign in, save workout sets, view their history, create and start workout plans, and use AI to fill in the workout form for review. I also wanted the automated tests to pass and the app to be available on Vercel. I decided to add more features after thinking about how to make Repbook more useful for lifters. I didn’t record my predicted difficulty before the sprint, but my actual difficulty was 3 out of 5.
 
 **What was produced:**
 
