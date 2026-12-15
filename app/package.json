@@ -7,7 +7,8 @@
     "build": "next build --webpack",
     "start": "next start --hostname 127.0.0.1",
     "test": "vitest run",
-    "eval": "tsx scripts/run-eval.ts"
+    "eval": "tsx scripts/run-eval.ts",
+    "eval:chat": "tsx scripts/run-chat-eval.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

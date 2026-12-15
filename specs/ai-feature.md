@@ -91,9 +91,11 @@ conversation: it lives only in the open page and is gone after a refresh.
 `GROQ_API_KEY` is read only in the route, on the server, the same as feature 1. A search of the production build's
 browser files found no `GROQ_API_KEY`, no `api.groq.com`, and no prompt text.
 
-## Not yet done
+## Evals
 
-- No eval set for the chat yet (feature 1 has 16 rows in [ai-eval.csv](ai-eval.csv)). Suggested cases: a record
-  question, a question the history cannot answer, a request to save a set, and an injection hidden in an exercise name.
-- The cost per question has not been measured. The summary is capped (about 30 exercises and 25 recent sets), so the
-  input should stay around a few thousand tokens at most.
+17 cases in [chat-eval.csv](chat-eval.csv) cover workout history, progress, empty history, prompt injection, and
+attempts to read another user's data, using made-up sets in [chat-eval-fixtures.json](chat-eval-fixtures.json). Run
+them from `app/` with `npm run eval:chat -- "label"`. Results: [chat-eval-results.md](chat-eval-results.md) (run 2:
+17/17). Measured cost: about 820 input and 90 output tokens per question, roughly $0.00017 each.
+
+Known issue: the model sometimes answers with Markdown tables, which the plain-text chat shows as `|` characters.
