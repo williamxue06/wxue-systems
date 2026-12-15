@@ -29,6 +29,14 @@
 - **Exercise lookup:** the browser calls `/api/exercises?q=`; the route asks wger for up to five names, with a 3.5
   second timeout.
 
+### When someone deletes a set
+
+Delete in a history row asks "Delete this set?" in place. Only **Yes, delete** calls `deleteSet`, which removes the
+row matching both the owner and the set ID; the owner-only delete policy refuses any other lifter's row. If no row is
+removed, the set stays on screen with an error. On success the set leaves the in-memory list, so history, Last time,
+stats and the chart update at once. The day's `workouts` row is kept even if its last set is deleted; nothing in the
+app shows or counts it.
+
 ### When someone views stats and charts
 
 `app/src/lib/stats.ts` calculates weekly stats (S9) and the progress chart (S8) in the browser from the sets already

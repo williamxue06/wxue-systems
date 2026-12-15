@@ -94,6 +94,6 @@ describe("S7: workout chat route", () => {
     // The only database access the route has is loadLog, and its code contains no write calls at all.
     expect(loadLog).toHaveBeenCalledTimes(1);
     const source = readFileSync(new URL("./route.ts", import.meta.url), "utf8");
-    expect(source).not.toMatch(/\.(insert|update|upsert|delete|rpc)\(|saveSets|savePlan|deletePlan/);
+    expect(source).not.toMatch(/\.(insert|update|upsert|delete|rpc)\(|saveSets|deleteSet|savePlan|deletePlan/);
   });
 });

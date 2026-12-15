@@ -56,3 +56,17 @@ export async function saveSets(owner: string, entries: Entry[]) {
   const { error } = await supabase.rpc("log_sets", { p_owner: owner, p_sets });
   if (error) throw error;
 }
+
+/**
+ * Permanently deletes one set (S10). Filters by both owner and ID; row level security also limits deletes
+ * to the owner's rows. If no row comes back, nothing was deleted and the caller keeps the set on screen.
+ */
+export async function deleteSet(owner: string, id: string, client: SupabaseClient | null = supabase) {
+  if (!client) throw new Error("Database configuration is missing.");
+  const { data, error } = await client.from("exercise_sets")
+    .delete()
+    .eq("owner_id", owner).eq("id", id)
+    .select("id");
+  if (error) throw error;
+  if (!data || data.length !== 1) throw new Error("Set not found in your account.");
+}

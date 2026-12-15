@@ -135,3 +135,15 @@ Acceptance criteria:
 - WHEN a set is a bodyweight set (0 lb), THE SYSTEM SHALL count its set and reps but add no volume.
 - WHEN a set is saved, THE SYSTEM SHALL update the totals without a page refresh.
 - IF no sets were logged this week, THE SYSTEM SHALL show zeros.
+
+### S10 (FR-9): Delete a saved set
+As a **lifter**, I want **to delete a set I saved by mistake** so that **my history, records and totals are accurate**.
+
+Acceptance criteria:
+- WHEN the lifter selects Delete on a history entry, THE SYSTEM SHALL ask "Delete this set?" in that row and SHALL NOT
+  delete anything until the lifter selects Yes, delete.
+- WHEN the lifter selects Cancel, THE SYSTEM SHALL keep the set and change nothing.
+- WHEN the lifter confirms, THE SYSTEM SHALL permanently remove that one set and update history, Last time, weekly
+  stats, the progress chart and chat answers without a page refresh.
+- THE SYSTEM SHALL let a lifter delete only their own sets (row level security) and SHALL NOT change plans or other sets.
+- IF the delete fails, THE SYSTEM SHALL keep the set on screen and show an error saying it is still saved.

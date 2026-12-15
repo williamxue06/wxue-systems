@@ -98,3 +98,13 @@ select:focus { border-color: #c6f17c; outline: none; box-shadow: 0 0 0 2px #c6f1
   .stat-tile strong { font-size: 24px; }
   .chat-log li { max-width: 100%; }
 }
+/* S10: delete a saved set */
+.row-end { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.history .row-button { margin: 0; min-height: 36px; width: auto; }
+.confirm-delete { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.confirm-delete span { font-size: 14px; color: #eaf0e9; }
+.danger-button { background: #f3a8a2; color: #2a1110; font-size: 14px; padding: 7px 12px; }
+.danger-button:hover { background: #ffc2bd; }
+@media (max-width: 420px) {
+  .row-end { flex-direction: column; align-items: flex-end; gap: 8px; }
+}
