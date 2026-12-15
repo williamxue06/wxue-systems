@@ -29,7 +29,19 @@ Acceptance criteria:
 ### S3 (FR-2): Keep entries after refresh
 As a **lifter**, I want **my entries to survive a refresh** so that **I do not need to enter them again**.
 
-Acceptance criteria:
+Acceptance criteria (updated December 15, 2026, to match the Supabase version built in Lab 6):
+- WHEN the lifter signs in to the same account, on this or another browser or device, THE SYSTEM SHALL show every set
+  previously saved to that account, unchanged and newest first.
+- THE SYSTEM SHALL show and change only the signed-in lifter's own sets (row level security).
+- IF a save cannot be confirmed, THE SYSTEM SHALL show an error, SHALL NOT claim success, and SHALL keep the inputs;
+  WHEN the lifter retries the same set, THE SYSTEM SHALL NOT create a duplicate entry.
+- IF the saved history cannot be loaded, THE SYSTEM SHALL show an error with a way to try again and SHALL NOT allow
+  saving until the history has loaded.
+- WHEN this browser still holds sets from the Sprint 1 browser-only log, THE SYSTEM SHALL offer to import the sets not
+  already in the account and SHALL leave the browser copy unchanged; IF that log cannot be read, THE SYSTEM SHALL say so
+  and leave it unchanged.
+
+Sprint 1 criteria, replaced when entries moved from browser storage to the lifter's account (kept for the record):
 - WHEN the lifter refreshes or reopens the same site in the same browser profile, THE SYSTEM SHALL show all previously
   saved entries unchanged.
 - THE SYSTEM SHALL NOT promise that entries appear in another browser or device, and SHALL say entries are saved in this
