@@ -4,6 +4,8 @@ alter table public.workouts enable row level security;
 alter table public.exercise_sets enable row level security;
 
 grant select, insert on public.workouts, public.exercise_sets to authenticated;
+-- S10: edit saved sets. First applied with edit-sets.sql.
+grant update (exercise, weight_lb, reps) on public.exercise_sets to authenticated;
 grant execute on function public.log_sets(uuid, jsonb) to authenticated;
 
 drop policy if exists workouts_read_own on public.workouts;
@@ -20,6 +22,11 @@ create policy sets_read_own on public.exercise_sets for select to authenticated
 
 drop policy if exists sets_insert_own on public.exercise_sets;
 create policy sets_insert_own on public.exercise_sets for insert to authenticated
+  with check ((select auth.uid()) = owner_id);
+
+drop policy if exists sets_update_own on public.exercise_sets;
+create policy sets_update_own on public.exercise_sets for update to authenticated
+  using ((select auth.uid()) = owner_id)
   with check ((select auth.uid()) = owner_id);
 
 commit;

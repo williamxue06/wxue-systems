@@ -52,3 +52,59 @@ header .secondary-button { margin: 0; }
 .plan-field input { padding: 11px; }
 .plan-editor .plan-actions button[type=submit] { width: auto; flex: 1; }
 .plan-editor .plan-actions .secondary-button { margin-top: 24px; }
+/* v2: edit sets (S10), weekly stats (S9), progress chart (S8), workout chat (S7) */
+.row-end { display: flex; align-items: center; gap: 12px; }
+.history .edit-button { margin: 0; min-height: 36px; }
+.history li.editing { display: block; }
+.history li.editing form { width: 100%; }
+.edit-field label { margin: 10px 0 6px; }
+.edit-field input { padding: 11px; }
+.edit-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.history li.editing .plan-actions button[type=submit] { width: auto; flex: 1; margin-top: 12px; }
+.history li.editing .plan-actions .secondary-button { margin-top: 12px; }
+.insights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 36px 0; }
+.insight-card { background: #1d2620; border: 1px solid #39443a; border-radius: 18px; padding: 28px; min-width: 0; }
+.insight-card h2 { margin-top: 0; }
+.insight-card.chat { grid-column: 1 / -1; }
+.stat-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; }
+.stat-tile { background: #131b16; border: 1px solid #303b32; border-radius: 12px; padding: 14px; }
+.stat-tile dt { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #a8b3aa; }
+.stat-tile dd { margin: 6px 0 0; display: flex; flex-direction: column; gap: 2px; }
+.stat-tile strong { font-size: 28px; color: #eaf0e9; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stat-tile span { font-size: 13px; color: #a8b3aa; }
+select { width: 100%; min-width: 0; border: 1px solid #485448; background: #131b16; color: #edf3e9; border-radius: 9px; padding: 12px; font-size: 16px; }
+select:focus { border-color: #c6f17c; outline: none; box-shadow: 0 0 0 2px #c6f17c33; }
+.chart-wrap { margin-top: 8px; }
+.progress-chart { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.progress-chart:focus-visible { outline: 3px solid white; outline-offset: 3px; border-radius: 6px; }
+.progress-chart .grid { stroke: #303b32; stroke-width: 1; }
+.progress-chart .axis { fill: #a8b3aa; font-size: 13px; }
+.progress-chart .series { fill: none; stroke: #7fae3a; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.progress-chart .marker { fill: #7fae3a; stroke: #1d2620; stroke-width: 2; }
+.progress-chart .crosshair { stroke: #a8b3aa; stroke-width: 1; stroke-dasharray: 3 3; }
+.progress-chart .end-label { fill: #eaf0e9; font-size: 13px; font-weight: 700; }
+.chart-tooltip { min-height: 24px; margin-top: 6px; font-size: 14px; color: #eaf0e9; font-variant-numeric: tabular-nums; }
+.chart-table summary { cursor: pointer; color: #c6f17c; font-size: 14px; margin-top: 10px; }
+.chart-table table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.chart-table th, .chart-table td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #303b32; }
+.chart-table th { color: #a8b3aa; font-weight: 600; }
+.chat-log { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow: auto; }
+.chat-log li { padding: 12px 14px; border-radius: 12px; max-width: 85%; }
+.chat-log li.user { align-self: flex-end; background: #2a3a22; }
+.chat-log li.assistant { align-self: flex-start; background: #131b16; border: 1px solid #303b32; }
+.chat-log p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.chat-who { font-size: 12px; font-weight: 700; color: #a8b3aa; }
+.chat-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chat-examples .secondary-button { margin: 0; }
+.chat textarea { width: 100%; min-width: 0; border: 1px solid #485448; background: #131b16; color: #edf3e9; border-radius: 9px; padding: 12px 14px; font: inherit; font-size: 16px; resize: vertical; }
+.chat textarea:focus { border-color: #c6f17c; outline: none; box-shadow: 0 0 0 2px #c6f17c33; }
+.chat form button[type=submit] { margin-top: 12px; }
+@media (max-width: 850px) {
+  .insights { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .insight-card { padding: 20px; }
+  .row-end { flex-direction: column; align-items: flex-end; gap: 8px; }
+  .stat-tile strong { font-size: 24px; }
+  .chat-log li { max-width: 100%; }
+}
