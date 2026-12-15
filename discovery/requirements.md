@@ -70,7 +70,6 @@ Proposed validation: ask the three participants to log an exercise and find its 
 | FR-6 | Let a signed-in lifter ask questions about their own progress, records and recent workouts, and get text answers (including routine suggestions to review) based only on their saved sets, without changing any data. | Should | AI features and progression recommendations were deferred interview requests (see Deferred features). Added after Sprint 2. |
 | FR-7 | Show a chart of one chosen exercise's heaviest set per day over time, readable on a phone. | Should | Charts were a deferred interview request. Added after Sprint 2. |
 | FR-8 | Show this week's workouts, total sets, total reps and total volume (weight × reps). | Should | Supports the job to be done of seeing progress over time. Added after Sprint 2. |
-| FR-9 | Let a lifter correct the exercise, weight and reps of their own saved sets, with the same validation as a new set. | Should | Keeps history and records accurate after a typing mistake. Added after Sprint 2. |
 
 ## Non-functional requirements
 

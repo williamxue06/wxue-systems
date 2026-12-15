@@ -52,16 +52,7 @@ header .secondary-button { margin: 0; }
 .plan-field input { padding: 11px; }
 .plan-editor .plan-actions button[type=submit] { width: auto; flex: 1; }
 .plan-editor .plan-actions .secondary-button { margin-top: 24px; }
-/* v2: edit sets (S10), weekly stats (S9), progress chart (S8), workout chat (S7) */
-.row-end { display: flex; align-items: center; gap: 12px; }
-.history .edit-button { margin: 0; min-height: 36px; }
-.history li.editing { display: block; }
-.history li.editing form { width: 100%; }
-.edit-field label { margin: 10px 0 6px; }
-.edit-field input { padding: 11px; }
-.edit-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.history li.editing .plan-actions button[type=submit] { width: auto; flex: 1; margin-top: 12px; }
-.history li.editing .plan-actions .secondary-button { margin-top: 12px; }
+/* v2: weekly stats (S9), progress chart (S8), workout chat (S7) */
 .insights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 36px 0; }
 .insight-card { background: #1d2620; border: 1px solid #39443a; border-radius: 18px; padding: 28px; min-width: 0; }
 .insight-card h2 { margin-top: 0; }
@@ -104,7 +95,6 @@ select:focus { border-color: #c6f17c; outline: none; box-shadow: 0 0 0 2px #c6f1
 }
 @media (max-width: 420px) {
   .insight-card { padding: 20px; }
-  .row-end { flex-direction: column; align-items: flex-end; gap: 8px; }
   .stat-tile strong { font-size: 24px; }
   .chat-log li { max-width: 100%; }
 }

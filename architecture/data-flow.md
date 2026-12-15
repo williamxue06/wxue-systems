@@ -29,13 +29,10 @@
 - **Exercise lookup:** the browser calls `/api/exercises?q=`; the route asks wger for up to five names, with a 3.5
   second timeout.
 
-### When someone edits a set, or views stats and charts
+### When someone views stats and charts
 
-- **Edit (S10):** the row's fields are checked with `validate` first. `updateSet` then sends only exercise, weight and
-  reps for that set ID and owner. The database's column-level grant and update policy refuse any other column or
-  another lifter's row; if no row comes back, the screen shows an error and keeps the edits.
-- **Stats and chart (S8, S9):** `app/src/lib/stats.ts` calculates them in the browser from the sets already loaded,
-  so they update immediately after a save or edit and add no network requests.
+`app/src/lib/stats.ts` calculates weekly stats (S9) and the progress chart (S8) in the browser from the sets already
+loaded, so they update immediately after a save and add no network requests.
 
 ### When someone uses workout chat
 

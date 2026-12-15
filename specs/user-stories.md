@@ -133,18 +133,5 @@ Acceptance criteria:
 - THE SYSTEM SHALL show, for the current Monday-to-Sunday week in the lifter's local time: workouts (days with at least
   one set), total sets, total reps, and total volume (the sum of weight × reps).
 - WHEN a set is a bodyweight set (0 lb), THE SYSTEM SHALL count its set and reps but add no volume.
-- WHEN a set is saved or edited, THE SYSTEM SHALL update the totals without a page refresh.
+- WHEN a set is saved, THE SYSTEM SHALL update the totals without a page refresh.
 - IF no sets were logged this week, THE SYSTEM SHALL show zeros.
-
-### S10 (FR-9): Correct a saved set
-As a **lifter**, I want **to fix a mistake in a set I already saved** so that **my history and records are accurate**.
-
-Acceptance criteria:
-- WHEN the lifter selects Edit on a history entry, changes the exercise, weight or reps, and saves, THE SYSTEM SHALL
-  update that entry in place, keep its date, and update Last time, stats and charts without a refresh.
-- IF any changed value breaks the S1 rules, THE SYSTEM SHALL show the error under that field, keep the typed values,
-  and send nothing.
-- THE SYSTEM SHALL let a lifter change only their own sets, and only the exercise, weight and reps (row level security
-  and a column-level grant in the database).
-- IF the change cannot be saved, THE SYSTEM SHALL show an error, keep the edits, and leave the saved set unchanged.
-- WHEN the lifter selects Cancel, THE SYSTEM SHALL discard the edits and change nothing.
