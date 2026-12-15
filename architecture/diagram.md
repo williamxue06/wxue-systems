@@ -2,10 +2,11 @@
 
 ## Current system (updated December 15, 2026)
 
-This diagram reflects the source code after Lab 6 (Supabase), Lab 8 (AI parser) and S6 (saved plans). The browser loads
+This diagram reflects the source code after Lab 6 (Supabase), Lab 8 (AI parser), S6 (saved plans) and S7–S10 (chat,
+progress chart, weekly stats, edit sets). The browser loads
 the app from Vercel, then signs in and reads and writes workout data directly in Supabase, protected by row level
-security. Two Next.js API routes on Vercel call outside services so their details stay on the server: exercise lookup
-(wger) and the AI parser (Groq, whose API key exists only on the server).
+security. Three Next.js API routes on Vercel call outside services so their details stay on the server: exercise lookup
+(wger), the AI parser, and workout chat (both Groq, whose API key exists only on the server).
 
 ```mermaid
 flowchart LR
@@ -19,13 +20,16 @@ flowchart LR
 
     Browser -->|"GET page and app files"| Vercel
     Browser -->|"sign in, session token"| Auth
-    Browser -->|"read sets and plans; log_sets and save_plan RPCs"| DB
+    Browser -->|"read sets and plans; log_sets and save_plan RPCs; update own sets"| DB
     Browser <-->|"read older log, remember started plan"| Local
     Browser -->|"GET /api/exercises?q="| Vercel
     Vercel -->|"name search, 3.5 s timeout"| Wger
     Browser -->|"POST /api/parse-workout with session token"| Vercel
     Vercel -->|"check token"| Auth
     Vercel -->|"note as data, structured output"| Groq
+    Browser -->|"POST /api/chat with session token"| Vercel
+    Vercel -->|"read own sets with the lifter's token (RLS)"| DB
+    Vercel -->|"history summary as data, text reply"| Groq
 ```
 
 | Part | What it does | Code |
@@ -36,6 +40,9 @@ flowchart LR
 | Ownership | Row level security limits every table to the signed-in owner | `architecture/policies.sql` |
 | Exercise lookup | Server route calls wger; returns 502 or 504 on failure, and manual entry still works | `app/src/app/api/exercises/route.ts` |
 | AI fill (Lab 8) | Server route returns 401 without a valid session, then calls Groq; the result only fills the form | `app/src/app/api/parse-workout/route.ts`, `app/src/lib/parse-workout.ts` |
+| Edit sets (S10) | Updates only exercise, weight and reps of the owner's set; enforced by a column-level grant and an update policy | `app/src/lib/supabase.ts`, `architecture/edit-sets.sql` |
+| Stats and chart (S8, S9) | Calculated in the browser from the already-loaded sets; no extra requests | `app/src/lib/stats.ts`, `app/src/app/insights.tsx` |
+| Workout chat (S7) | Server route returns 401 without a session, reads the lifter's sets with their own token, then calls Groq; read-only | `app/src/app/api/chat/route.ts`, `app/src/lib/chat.ts` |
 | Browser storage | Reads the Sprint 1 `gym-workout-log:v1` log so it can be imported once; remembers the started plan | `app/src/app/page.tsx`, `app/src/app/plans.tsx` |
 
 This diagram comes from reading the code. It has not yet been re-checked against the deployed site's Network tab the

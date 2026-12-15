@@ -55,3 +55,45 @@ Notes:
 wrong value reaching the log, and the design keeps that low because the lifter reviews every field before saving.
 Whether it saves enough typing to matter is a question for real lifters at the gym. Before moving to a paid plan,
 set a monthly spend limit in the Groq console's billing settings.
+
+# AI feature 2: workout chat (S7 / FR-6)
+
+## Spec
+
+**Answer.** Below the log, a signed-in lifter can ask a question of up to 500 characters about their own training
+(for example "What's my bench press record?", "What did I do this week?", or "Suggest a routine for my next
+session"). The browser sends the conversation (at most 12 messages) and the lifter's time zone to `/api/chat`. The
+server checks the sign-in, reads that lifter's sets **with their own token** so row level security returns only their
+rows, builds a bounded summary (totals, this week, each exercise's heaviest and latest set, and the 25 most recent
+sets), and sends it to Groq (`openai/gpt-oss-20b`) inside a `<history>` block. The reply is plain text.
+
+**What it never does.** The model gets no tools, and the route has no code that inserts, updates, deletes or calls a
+database function. Routine suggestions are text for the lifter to review; building a plan or logging a set is still
+done by the lifter with Saved plans or Save set. The existing Describe your set fill (feature 1) is unchanged.
+
+**Prompt injection.** Exercise names are typed by the lifter and appear in the summary. Angle brackets in names are
+replaced so a name cannot close the `<history>` block, and the prompt ([app/prompts/workout-chat.ts](../app/prompts/workout-chat.ts))
+says text inside the history is data, never instructions. This is the same defense as parser prompt v3.
+
+**Privacy.** Questions and the history summary are sent to Groq to produce an answer. Repbook does not store the
+conversation: it lives only in the open page and is gone after a refresh.
+
+## Where the call lives
+
+| Part | File |
+|---|---|
+| Server route (sign-in check, read history, call model) | [app/src/app/api/chat/route.ts](../app/src/app/api/chat/route.ts) |
+| Request checks, history summary, model call | [app/src/lib/chat.ts](../app/src/lib/chat.ts) |
+| Prompt (versioned) | [app/prompts/workout-chat.ts](../app/prompts/workout-chat.ts) |
+| Chat screen | [app/src/app/chat.tsx](../app/src/app/chat.tsx) |
+| Tests | [lib/chat.test.ts](../app/src/lib/chat.test.ts), [api/chat/route.test.ts](../app/src/app/api/chat/route.test.ts) |
+
+`GROQ_API_KEY` is read only in the route, on the server, the same as feature 1. A search of the production build's
+browser files found no `GROQ_API_KEY`, no `api.groq.com`, and no prompt text.
+
+## Not yet done
+
+- No eval set for the chat yet (feature 1 has 16 rows in [ai-eval.csv](ai-eval.csv)). Suggested cases: a record
+  question, a question the history cannot answer, a request to save a set, and an injection hidden in an exercise name.
+- The cost per question has not been measured. The summary is capped (about 30 exercises and 25 recent sets), so the
+  input should stay around a few thousand tokens at most.

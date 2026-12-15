@@ -97,3 +97,54 @@ Acceptance criteria:
 - WHEN the lifter deletes a plan and confirms, THE SYSTEM SHALL remove the plan and SHALL NOT change any logged sets.
 - IF plans cannot be loaded or saved, THE SYSTEM SHALL say so and still allow logging a single set without a plan.
 - THE SYSTEM SHALL show plans only to the account that created them.
+
+### S7 (FR-6): Ask about my training
+As a **lifter**, I want **to ask questions about my progress, records and recent workouts** so that **I get answers
+without scrolling through my history**.
+
+Acceptance criteria:
+- WHEN a signed-in lifter sends a question of 1 to 500 characters, THE SYSTEM SHALL answer using only that lifter's
+  saved sets, read on the server with their own sign-in so row level security applies.
+- WHEN the history does not contain the answer, THE SYSTEM SHALL say so and SHALL NOT invent sets or numbers.
+- WHEN the lifter asks for a routine, THE SYSTEM SHALL show it as text labeled as a suggestion to review.
+- THE SYSTEM SHALL NOT create, change or delete sets or plans from the chat, and SHALL NOT claim that it did.
+- IF the lifter is not signed in, THE SYSTEM SHALL refuse the request (401) before reading history or calling the model.
+- IF the model is unavailable, slow or busy, THE SYSTEM SHALL show a readable error and return the question to the box.
+- THE SYSTEM SHALL keep the AI API key on the server, and SHALL treat text inside the history (such as exercise names)
+  as data, not instructions.
+
+### S8 (FR-7): See weight over time
+As a **lifter**, I want **a chart of the weight I lift for one exercise over time** so that **I can see whether I am
+getting stronger**.
+
+Acceptance criteria:
+- WHEN the lifter selects an exercise, THE SYSTEM SHALL plot one point per day: that day's heaviest set (most reps
+  breaks a tie), oldest day on the left, matching names while ignoring capital letters and extra spaces.
+- WHILE the screen is 375 pixels wide, THE SYSTEM SHALL fit the chart without horizontal scrolling and keep its labels
+  at a readable size.
+- WHEN the lifter taps, hovers, or uses the arrow keys on the chart, THE SYSTEM SHALL show that day's date, weight and
+  reps; THE SYSTEM SHALL also offer the same values as a table.
+- IF no sets have been logged, THE SYSTEM SHALL explain that the chart appears after the first set.
+
+### S9 (FR-8): See this week's totals
+As a **lifter**, I want **a summary of this week's training** so that **I know how much work I have done**.
+
+Acceptance criteria:
+- THE SYSTEM SHALL show, for the current Monday-to-Sunday week in the lifter's local time: workouts (days with at least
+  one set), total sets, total reps, and total volume (the sum of weight × reps).
+- WHEN a set is a bodyweight set (0 lb), THE SYSTEM SHALL count its set and reps but add no volume.
+- WHEN a set is saved or edited, THE SYSTEM SHALL update the totals without a page refresh.
+- IF no sets were logged this week, THE SYSTEM SHALL show zeros.
+
+### S10 (FR-9): Correct a saved set
+As a **lifter**, I want **to fix a mistake in a set I already saved** so that **my history and records are accurate**.
+
+Acceptance criteria:
+- WHEN the lifter selects Edit on a history entry, changes the exercise, weight or reps, and saves, THE SYSTEM SHALL
+  update that entry in place, keep its date, and update Last time, stats and charts without a refresh.
+- IF any changed value breaks the S1 rules, THE SYSTEM SHALL show the error under that field, keep the typed values,
+  and send nothing.
+- THE SYSTEM SHALL let a lifter change only their own sets, and only the exercise, weight and reps (row level security
+  and a column-level grant in the database).
+- IF the change cannot be saved, THE SYSTEM SHALL show an error, keep the edits, and leave the saved set unchanged.
+- WHEN the lifter selects Cancel, THE SYSTEM SHALL discard the edits and change nothing.
