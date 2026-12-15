@@ -6,7 +6,7 @@
 - **Their problem:** Interviewed lifters forget previous weights and reps, and find notes or spreadsheets awkward during workouts.
 - **The system:** A gym workout log for saving exercises, weights, and reps and reviewing dated history.
 - **Working alone or in a pair:** Not yet recorded.
-- **Status:** Repbook is deployed on Vercel with Supabase for sign-in and data storage. All six user stories (S1–S6) are built and merged, and the 38 automated tests pass (GitHub Actions runs them on every push and pull request). Sprint 2 review is in progress.
+- **Status:** Repbook is deployed on Vercel with Supabase for sign-in and data storage. All six user stories (S1–S6) are built and merged, and the 38 automated tests pass (GitHub Actions runs them on every push and pull request). Sprint 2 review is written ([sprints/sprint-2-review.md](sprints/sprint-2-review.md)).
 
 ### Completed features
 
@@ -34,7 +34,7 @@ Context first written November 19, 2026, after three interviews confirmed diffic
 | Mockups and design decision | [design/mockups/](design/mockups/), [design/decision.md](design/decision.md) |
 | Usability test | [design/usability-test-1.md](design/usability-test-1.md) |
 | Lab 4 reflection | [labs/lab-04/reflection.md](labs/lab-04/reflection.md) |
-| Architecture diagram | [architecture/diagram.md](architecture/diagram.md) (still shows the pre-Supabase design; update pending) |
+| Architecture diagram | [architecture/diagram.md](architecture/diagram.md) and [data flow](architecture/data-flow.md) (current system, updated December 15) |
 | Data model | [Lab 6 ERD and normalization check](architecture/erd.md) |
 | Database schema and policies | [schema.sql](architecture/schema.sql), [policies.sql](architecture/policies.sql), [saved-plans.sql](architecture/saved-plans.sql) (S6 migration) |
 | Lab 6 | [Supabase setup, verification and deployment](labs/lab-06/README.md) |
