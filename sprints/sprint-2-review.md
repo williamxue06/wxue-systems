@@ -5,6 +5,9 @@
 **Plan goal:** No Sprint 2 plan was written. `sprints/` contains only the Sprint 1 plan and review, and no
 `sprint-2-plan.md` appears anywhere in the git history.
 
+**Retrospective goal (written by the student on December 15, 2026, after the sprint ended; not a plan made at the
+start):** My goal was to turn Repbook into a workout tracker that saves workouts to Supabase, lets users create workout plans, and uses AI to help fill in workout entries.
+
 **What was produced:**
 
 - Saved sets moved from browser storage to a Supabase database with email and password sign-in and owner-only row
@@ -64,7 +67,10 @@ December 4 to 7, December 9 or December 11. The November 29 commit expanded the 
   runs.
 - Deployment: Vercel production and preview deploys, and a rollback and restore recorded in Lab 7.
 
-**Against the plan:** There is no Sprint 2 plan, so there is no "Done looks like" to compare against. The
+**Against the plan:** There is no Sprint 2 plan, so there is no "Done looks like" to compare against. Against the
+retrospective goal, which was written after the sprint: sets are saved to Supabase under each account
+(`1365e47`), lifters can create, edit, delete and start workout plans (S6, PR #3), and AI fill fills the set form from
+a typed note (Lab 8). The
 [Sprint 1 retro](sprint-1-review.md) named next steps: show previous results while entering a set, make logging
 faster, get feedback on the current version, and add a database and account access. In the repo, S5 shows the last
 result beside the form, plans and AI fill add faster ways to fill the form, usability test 1 is recorded, and sets are

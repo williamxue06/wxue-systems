@@ -59,6 +59,11 @@ Acceptance criteria:
 - THE SYSTEM SHALL give every input a visible label, and SHALL request a numeric keyboard for weight and reps.
 - WHEN the lifter uses only a keyboard, THE SYSTEM SHALL let them complete and submit the form; errors and confirmations
   SHALL be announced to assistive technology.
+- THE SYSTEM SHALL ask only for an email and password to sign in, with labeled fields and no setup questions, and
+  SHALL show the log as soon as sign-in succeeds. (Updated December 15, 2026: accounts were added in Lab 6. Repbook has
+  no sign-up screen; accounts are created in Supabase.)
+
+Historical criterion from version 1, replaced when sign-in was added in Lab 6 (kept for the record):
 - THE SYSTEM SHALL NOT require an account or setup questions in version 1.
 
 ### S5 (FR-4): See last time beside the form

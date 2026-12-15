@@ -62,7 +62,8 @@ Proposed validation: ask the three participants to log an exercise and find its 
 | ID | The system shall | Priority | Source |
 |---|---|---|---|
 | FR-1 | Accept an exercise, weight in pounds and reps for one performed set. | Must | [P1](interview-1.md), [P3](interview-3.md) |
-| FR-2 | Save a dated entry, confirm the save and retain the entry after refresh in the same browser. | Must | [P1](interview-1.md), [P2](interview-2.md) support keeping history. Dating, confirmation and same-browser persistence are design decisions. |
+| FR-2 | Save a dated entry to the signed-in lifter's account, confirm the save, and show the entry after a refresh or a new sign-in on any browser or device. | Must | [P1](interview-1.md), [P2](interview-2.md) support keeping history. Updated December 15, 2026: entries moved from browser storage to Supabase accounts in Lab 6 (Sprint 2). |
+| FR-2 (historical, version 1) | Save a dated entry, confirm the save and retain the entry after refresh in the same browser. | Must | [P1](interview-1.md), [P2](interview-2.md) support keeping history. Dating, confirmation and same-browser persistence are design decisions. Replaced by the FR-2 row above. |
 | FR-3 | Display saved results with exercise, date, weight and reps. | Must | [P1](interview-1.md), [P2](interview-2.md), [P3](interview-3.md) |
 | FR-4 | Show the previous result beside the new entry fields. | Should | [P1](interview-1.md). Moved into version 1 after the Lab 4 mockup comparison; see [design decision](../design/decision.md). |
 | FR-5 | Let a signed-in lifter save optional named plans (for example Chest Day) listing exercises with target weight, reps and number of sets, and use a plan to fill the set form. | Should | [Usability test 1](../design/usability-test-1.md) change #1; the saved workout days idea in the [design decision](../design/decision.md). Added in Sprint 2. |
