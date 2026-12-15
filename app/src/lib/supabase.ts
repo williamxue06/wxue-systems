@@ -1,18 +1,31 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Entry } from "./log";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 export const supabase = url && key ? createClient(url, key) : null;
 
-export async function loadLog(owner: string): Promise<Entry[]> {
-  if (!supabase) throw new Error("Database configuration is missing.");
+/**
+ * Server use only: a client that sends the signed-in lifter's own access token, so row level
+ * security applies exactly as in their browser. It uses the publishable key, never a secret key.
+ */
+export function userClient(token: string): SupabaseClient | null {
+  if (!url || !key) return null;
+  return createClient(url, key, {
+    global: { headers: { Authorization: `Bearer ${token}` } },
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+export async function loadLog(owner: string, client: SupabaseClient | null = supabase): Promise<Entry[]> {
+  const db = client;
+  if (!db) throw new Error("Database configuration is missing.");
   const entries: Entry[] = [];
   const pageSize = 100;
   let cursor: { id: string; created_at: string } | undefined;
 
   for (;;) {
-    let query = supabase.from("exercise_sets").select("id, exercise, weight_lb, reps, created_at")
+    let query = db.from("exercise_sets").select("id, exercise, weight_lb, reps, created_at")
       .eq("owner_id", owner).order("created_at", { ascending: false }).order("id", { ascending: false }).limit(pageSize);
     if (cursor) {
       query = query.or(`created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id})`);

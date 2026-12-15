@@ -6,6 +6,8 @@ import { SignIn } from "./account";
 import { ExerciseLookup } from "./exercise-lookup";
 import { AiFill } from "./ai-fill";
 import { Plans } from "./plans";
+import { ProgressCard, WeeklyStatsCard } from "./insights";
+import { WorkoutChat } from "./chat";
 
 export default function Home() {
  const [owner, setOwner] = useState<string | null | undefined>(undefined);
@@ -140,7 +142,7 @@ function WorkoutLog({ owner }: { owner: string }) {
  const last=lastFor(entries,exercise);
  const days=new Set(entries.map(e=>new Date(e.createdAt).toLocaleDateString())).size;
  const todayKey=new Date().toLocaleDateString(); const today=entries.filter(e=>new Date(e.createdAt).toLocaleDateString()===todayKey).length;
- return (
+ return (<>
   <section className="workspace" aria-label="Gym workout log">
    <div className="form-card"><div className="section-top"><span className="eyebrow">TODAY’S WORK</span><span className="tag">WORKOUT LOG</span></div><h2>Log a set</h2><p className="muted">A few numbers. A little more progress.</p>
     <Plans owner={owner} entries={entries} onFill={fillForm} />
@@ -171,5 +173,10 @@ function WorkoutLog({ owner }: { owner: string }) {
     </div> : !ready?<p className="empty" role="status">Loading your log…</p>:entries.length===0?<div className="empty"><span className="empty-icon" aria-hidden="true">▥</span><h3>Your first set starts here.</h3><p>Log an exercise and your numbers.<br/>Next time, you’ll know where you left off.</p></div>:<ul className="history">{entries.map(e=><li key={e.id}><div><h3>{e.exercise}</h3><time dateTime={e.createdAt}>{new Date(e.createdAt).toLocaleString(undefined,{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}</time></div><div className="numbers"><strong>{e.weightLb}<small> lb</small></strong><span>×</span><strong>{e.reps}<small> reps</small></strong></div></li>)}</ul>}
    </div>
   </section>
- );
+  {ready && <section className="insights" aria-label="Your progress">
+   <WeeklyStatsCard entries={entries} />
+   <ProgressCard entries={entries} />
+   <WorkoutChat />
+  </section>}
+ </>);
 }

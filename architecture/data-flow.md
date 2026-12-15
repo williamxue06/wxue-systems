@@ -29,11 +29,24 @@
 - **Exercise lookup:** the browser calls `/api/exercises?q=`; the route asks wger for up to five names, with a 3.5
   second timeout.
 
+### When someone views stats and charts
+
+`app/src/lib/stats.ts` calculates weekly stats (S9) and the progress chart (S8) in the browser from the sets already
+loaded, so they update immediately after a save and add no network requests.
+
+### When someone uses workout chat
+
+The browser sends the conversation, its time zone and the session token to `/api/chat`. The route checks the token
+with Supabase Auth (401 if missing), reads the lifter's sets using a Supabase client that carries *their* token (so
+row level security applies on the server too), builds a bounded summary, and sends it to Groq with the server-only
+key. The text reply goes back to the page. The route never writes, and the conversation is not stored.
+
 ### Where data lives and what can be lost
 
 Sets and plans live in Supabase Postgres under the lifter's account, so they are available from any browser after
 sign-in. Clearing this browser's data removes only the older Sprint 1 log (if not yet imported) and the started-plan
-choice. Notes sent to AI fill go to Groq and are not stored by Repbook.
+choice. Notes sent to AI fill, and chat questions with a summary of the lifter's history, go to Groq and are not
+stored by Repbook. The chat conversation is lost on refresh.
 
 ## History: Lab 5 flow (before Supabase)
 

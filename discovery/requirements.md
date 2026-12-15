@@ -67,12 +67,16 @@ Proposed validation: ask the three participants to log an exercise and find its 
 | FR-3 | Display saved results with exercise, date, weight and reps. | Must | [P1](interview-1.md), [P2](interview-2.md), [P3](interview-3.md) |
 | FR-4 | Show the previous result beside the new entry fields. | Should | [P1](interview-1.md). Moved into version 1 after the Lab 4 mockup comparison; see [design decision](../design/decision.md). |
 | FR-5 | Let a signed-in lifter save optional named plans (for example Chest Day) listing exercises with target weight, reps and number of sets, and use a plan to fill the set form. | Should | [Usability test 1](../design/usability-test-1.md) change #1; the saved workout days idea in the [design decision](../design/decision.md). Added in Sprint 2. |
+| FR-6 | Let a signed-in lifter ask questions about their own progress, records and recent workouts, and get text answers (including routine suggestions to review) based only on their saved sets, without changing any data. | Should | AI features and progression recommendations were deferred interview requests (see Deferred features). Added after Sprint 2. |
+| FR-7 | Show a chart of one chosen exercise's heaviest set per day over time, readable on a phone. | Should | Charts were a deferred interview request. Added after Sprint 2. |
+| FR-8 | Show this week's workouts, total sets, total reps and total volume (weight × reps). | Should | Supports the job to be done of seeing progress over time. Added after Sprint 2. |
 
 ## Non-functional requirements
 
 | ID | Category | Requirement | Source |
 |---|---|---|---|
 | NFR-1 | Usability | Let lifters enter data and review history on a phone with minimal setup. | [P1](interview-1.md), [P2](interview-2.md), [P3](interview-3.md) |
+| NFR-2 | Security and privacy | Each lifter can read and change only their own data (row level security), and AI API keys stay on the server. | Added with accounts (Lab 6) and the AI features (Lab 8, FR-6). |
 
 ## MVP scope
 
