@@ -8,6 +8,13 @@
 **Retrospective goal (written by the student on December 15, 2026, after the sprint ended; not a plan made at the
 start):** My goal was to turn Repbook into a workout tracker that saves workouts to Supabase, lets users create workout plans, and uses AI to help fill in workout entries.
 
+**Retrospective goal, expanded (written by the student on December 15, 2026, after the sprint ended):**
+
+> My goal for Sprint 2 was to improve Repbook by adding online workout storage, saved workout plans, and an AI assistant. I wanted users to access their workout history from different devices, follow saved routines, and log exercises faster. I would consider the sprint complete when users could sign in, save workout sets, view their history, create and start workout plans, and use AI to fill in the workout form for review. I also wanted the automated tests to pass and the app to be available on Vercel. I decided to add more features after thinking about how to make Repbook more useful for lifters. I didn’t record my predicted difficulty before the sprint, but my actual difficulty was 3 out of 5.
+
+**Predicted difficulty:** Not recorded before the sprint. **Actual difficulty:** 3 out of 5 (student's rating, also in
+retro answer 4).
+
 **What was produced:**
 
 - Saved sets moved from browser storage to a Supabase database with email and password sign-in and owner-only row
@@ -67,10 +74,18 @@ December 4 to 7, December 9 or December 11. The November 29 commit expanded the 
   runs.
 - Deployment: Vercel production and preview deploys, and a rollback and restore recorded in Lab 7.
 
-**Against the plan:** There is no Sprint 2 plan, so there is no "Done looks like" to compare against. Against the
-retrospective goal, which was written after the sprint: sets are saved to Supabase under each account
-(`1365e47`), lifters can create, edit, delete and start workout plans (S6, PR #3), and AI fill fills the set form from
-a typed note (Lab 8). The
+**Against the plan:** There is no Sprint 2 plan written before the sprint. The completion conditions below come from
+the student's retrospective goal, which was written after the sprint:
+
+| Completion condition (retrospective) | What the repo shows |
+|---|---|
+| Users can sign in | Email and password sign-in in [account.tsx](../app/src/app/account.tsx) (`1365e47`). There is no sign-up screen; accounts are created in Supabase. |
+| Users can save workout sets | Sets saved to Supabase through `log_sets` ([supabase.ts](../app/src/lib/supabase.ts)). |
+| Users can view their history | History loads from the account, newest first; checked across two accounts in the [Lab 6 verification](../labs/lab-06/verification.md). |
+| Users can create and start workout plans | S6 merged in PR #3 (`1a4d0af`) with [plans.tsx](../app/src/app/plans.tsx) and tests in [plans.test.ts](../app/src/lib/plans.test.ts). |
+| AI fills the workout form for review | Lab 8 AI fill fills the form and never saves; 16/16 on the final [eval run](../specs/ai-eval-results.md). |
+| Automated tests pass | 38 tests pass locally on December 15; GitHub Actions runs them on every push and pull request. |
+| App available on Vercel | https://repbook-workout-log.vercel.app/ responds (checked December 15) and is listed in the [Lab 8 README](../labs/lab-08/README.md). No check of saved plans on the live site after the December 10 merge is recorded in the repo. | The
 [Sprint 1 retro](sprint-1-review.md) named next steps: show previous results while entering a set, make logging
 faster, get feedback on the current version, and add a database and account access. In the repo, S5 shows the last
 result beside the form, plans and AI fill add faster ways to fill the form, usability test 1 is recorded, and sets are
